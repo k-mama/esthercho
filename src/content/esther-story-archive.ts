@@ -55,7 +55,7 @@ export const recordedStories: RecordedStory[] = [
       title: "가는 집마다 막내딸",
       deck: "우리 집에서는 맏이였지만, 다른 집에 가면 막내딸이 되었다.",
       paragraphs: [
-        "우리 집에서는 내가 맏이였다. 아래로 남동생 둘이 연년생으로 태어났다. 엄마에게는 아직 어린아이 셋이 있었고, 외할머니와 외할아버지는 일찍 돌아가셨다.",
+        "우리 집에서는 내가 맏이였다. 아래로 남동생 둘이 연년생으로 태어났다. 젊은 엄마에게 어린 아이가 셋이었고, 외할머니와 외할아버지는 일찍 돌아가셨다.",
         "집안일을 도와주는 언니들이 몇 명 있었지만, 엄마에게는 늘 손이 모자랐을 것이다. 나는 남동생들보다 조용하고 얌전해서 며칠씩 다른 집에 맡겨두기에도 수월한 아이였던 것 같다.",
         "엄마의 작은아버지와 작은어머니 댁에 자주 갔다. 한옥 대문을 열면 네모난 마당과 화단이 있었다. 별채가 두 개나 있는 큰 집이었다. 그 집에서 작은할머니의 외동딸처럼 사랑받았다.",
         "한밤중 모두 잠든 방에서 시계 소리가 들렸다. 찰칵, 찰칵, 찰칵. 작은할머니의 화장대에 놓인 화장품을 구경하고, 할머니가 화장하시면 옆에서 따라 발랐던 기억도 난다.",
@@ -69,7 +69,7 @@ export const recordedStories: RecordedStory[] = [
       title: "The Youngest Daughter in Every House",
       deck: "I was the oldest at home. Everywhere else, I somehow became the youngest.",
       paragraphs: [
-        "At home, I was the oldest child. Two brothers came along, one year apart. My mother had three little children, and her own parents had died early.",
+        "At home, I was the oldest child. Two brothers came along, one year apart. My mother was young, with three little children, and her own parents had died early.",
         "There were young women helping with the housework, but I imagine my mother still had more than enough to do. I was quieter than my brothers and probably an easy child to send to relatives for a few days.",
         "I often stayed with my mother's uncle and aunt. Their house was a large traditional Korean home. Through the gate was a square courtyard with a flower bed, and there were two separate buildings in the yard. They treated me like a daughter of their own.",
         "At night, after everyone had gone to sleep, I could hear a clock. Click. Click. Click. I also remember the dressing table. I watched my great-aunt put on makeup and tried some myself.",
@@ -424,24 +424,24 @@ export const recordedStories: RecordedStory[] = [
   {
     number: "16", slug: "the-picture-book-i-made-for-my-son",
     theme: { ko: "아들 · 그림책", en: "Son · Picture Book" },
-    source: ["PART I, II, III · PART II (직접 구술)", "내가 좋아하는 것들과 내가 사랑하는 삶 §12", "2026-11-21 출판자 직접 정정: 아들의 정확한 발언 ‘I dream of becoming a Big Black doggy.’에서 동화가 시작됨. 아들 성인 후 『내 꿈은 말이지?』 다국어 개정판 출간"],
+    source: ["PART I, II, III · PART II (직접 구술)", "내가 좋아하는 것들과 내가 사랑하는 삶 §12", "2026-11-21 출판자 직접 정정: 아들의 정확한 발언 ‘I dream of becoming a big black doggy.’에서 동화가 시작됨. 아들 성인 후 『내 꿈은 말이지?』 다국어 개정판 출간"],
     ko: {
       title: "커다란 검은 강아지가 되는 꿈",
       deck: "어린 아들의 한마디로 시작한 동화책이, 아들이 성인이 된 뒤 다국어 개정판으로 다시 나왔다.",
       paragraphs: [
         "아들이 어렸을 때 이런 말을 했다.",
-        "“I dream of becoming a Big Black doggy.”",
+        "“I dream of becoming a big black doggy.”",
         "커다란 검은 강아지가 되는 꿈. 나는 그 한마디에서 출발해 아들을 위한 동화책을 만들었다.",
         "세월이 흘러 아들은 성인이 되었다. 나는 그때 만든 동화책을 개정해 여러 언어로 펴냈다.",
         "그 책이 『내 꿈은 말이지?』다. 영어판 제목은 『Big Dreams in Every Color』다."
       ]
     },
     en: {
-      title: "“I dream of becoming a Big Black doggy.”",
+      title: "“I dream of becoming a big black doggy.”",
       deck: "My little boy's dream of becoming a big black dog grew into a picture book.",
       paragraphs: [
         "When my son was little, he said something that stayed with me.",
-        "“I dream of becoming a Big Black doggy.”",
+        "“I dream of becoming a big black doggy.”",
         "That one sentence was the beginning of a picture book I made for him.",
         "Years later, after my son had grown up, I revised the book and published it in several languages.",
         "Its Korean title is 『내 꿈은 말이지?』. The English edition is called Big Dreams in Every Color."

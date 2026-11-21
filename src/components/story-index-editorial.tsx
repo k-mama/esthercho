@@ -31,8 +31,8 @@ const selected = [
     number: "16",
     label: { ko: "아들에게서 시작된 그림책", en: "THE BOY BEHIND THE PICTURE BOOK" },
     hook: {
-      ko: "“I dream of becoming a Big Black doggy.”",
-      en: "“I dream of becoming a Big Black doggy.”",
+      ko: "“I dream of becoming a big black doggy.”",
+      en: "“I dream of becoming a big black doggy.”",
     },
     glimpse: {
       ko: "어린 아들의 한 문장이 여러 언어의 그림책이 되기까지.",

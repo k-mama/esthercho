@@ -35,7 +35,7 @@ assert.deepEqual(["01",...featured,...other].sort(), canonical, "Landing page sh
 assert.match(ko, /StoryIndexEditorial locale="ko"/);
 assert.match(en, /StoryIndexEditorial locale="en"/);
 
-const exactSonWords = "I dream of becoming a Big Black doggy.";
+const exactSonWords = "I dream of becoming a big black doggy.";
 assert.ok(archive.includes(exactSonWords) && listing.includes(exactSonWords), "Son's original English words must not drift");
 const julyStart = archive.indexOf('number: "07"');
 const julyEnd = archive.indexOf('number: "08"', julyStart);
