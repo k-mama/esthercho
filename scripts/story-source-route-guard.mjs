@@ -55,7 +55,20 @@ const originalPhysicalPhotos = [
   "original-2017-back-cover.jpg",
   "original-2017-interior-spread.jpg",
 ];
-assert.ok(originalPhysicalPhotos.every(name => originalEdition.includes(name)), "Display all three genuine 2017 book photos");
+const firstEditionDir = "public/media/books/big-dreams";
+assert.ok(originalPhysicalPhotos.every(name => fs.existsSync(`${firstEditionDir}/${name}`)), "Preserve all three genuine 2017 source photographs");
+const displayedPhotos = [
+  "original-2017-front-cover-clean.webp",
+  "original-2017-back-cover-clean.webp",
+  "original-2017-interior-spread.jpg",
+];
+assert.ok(displayedPhotos.every(name => originalEdition.includes(name) && fs.existsSync(`${firstEditionDir}/${name}`)), "Display the approved clean covers alongside the genuine interior photograph");
+assert.ok(
+  !originalEdition.includes('src: "/media/books/big-dreams/original-2017-front-cover.jpg"') &&
+  !originalEdition.includes('src: "/media/books/big-dreams/original-2017-back-cover.jpg"'),
+  "Do not accidentally restore black-chair cover photographs to the live UI"
+);
+assert.ok(originalEdition.includes("not untouched archival photos"), "Distinguish presentation edits from original photo evidence");
 assert.ok(!originalEdition.includes("first-edition-author-note-2017.jpg") && !originalEdition.includes("first-edition-imprint-2017.jpg"), "Do not display the two withdrawn pink-page photographs");
 assert.ok(originalEdition.includes("엄마라고 불릴 때 젤 행복한") && originalEdition.includes("아들,") && originalEdition.includes("2017년"), "Keep source-grounded first-edition author words as accessible text");
 assert.ok(storySixteen.includes('placement="story"') && bookLaunch.includes('placement="books"'), "Show source pages in Story 16 and preview on Books");
