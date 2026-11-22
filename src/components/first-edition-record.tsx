@@ -11,23 +11,24 @@ type ArchivalPhoto = {
   alt: { ko: string; en: string };
 };
 
-// Original, unretouched physical-book photographs supplied by the publisher.
-// Only web-friendly JPEG compression was applied. No generated imagery or crops.
+// The two displayed cover images are publisher-selected presentation edits, not untouched archival photos.
+// Original physical-book cover photographs remain preserved in this folder as .jpg files.
+// The interior spread remains an unaltered photograph.
 const originalPhotos: ArchivalPhoto[] = [
   {
-    src: "/media/books/big-dreams/original-2017-front-cover.jpg",
+    src: "/media/books/big-dreams/original-2017-front-cover-clean.webp",
     caption: { ko: "2017년 초판 · 앞표지", en: "2017 first edition · front cover" },
     alt: {
-      ko: "실물 동화책 『너는 꿈이 뭐니?』 앞표지. 흰 바탕에 손글씨 제목, 작은 아이들 그림과 조성연 글·그림 표기가 보인다.",
-      en: "Actual front cover of the 2017 Korean book 너는 꿈이 뭐니?, showing handwritten title, small children and Cho Sungyeon's writer-illustrator credit.",
+      ko: "2017년 초판 『너는 꿈이 뭐니?』 앞표지의 검은 주변 배경을 제거한 표시용 이미지. 손글씨 제목과 작은 아이들 그림이 보인다.",
+      en: "Cleaned presentation image of the 2017 Korean book 너는 꿈이 뭐니? front cover, with its handwritten title and small children illustrations.",
     },
   },
   {
-    src: "/media/books/big-dreams/original-2017-back-cover.jpg",
+    src: "/media/books/big-dreams/original-2017-back-cover-clean.webp",
     caption: { ko: "2017년 초판 · 뒷표지", en: "2017 first edition · back cover" },
     alt: {
-      ko: "2017년 실물 동화책 뒷표지. 흰 배경에 빨간 망토를 한 검은 강아지의 손그림이 있다.",
-      en: "Actual back cover of the 2017 book, with a hand-drawn black dog wearing a red cape on a white background.",
+      ko: "2017년 초판 동화책 뒷표지의 검은 주변 배경을 제거한 표시용 이미지. 빨간 망토를 한 검은 강아지의 손그림이 있다.",
+      en: "Cleaned presentation image of the 2017 book back cover, with a hand-drawn black dog wearing a red cape.",
     },
   },
   {
@@ -90,12 +91,12 @@ export function FirstEditionRecord({ locale, placement }: { locale: Locale; plac
             </Link>
           </div>
         </div>
-        <div className={styles.bookPhotoGrid} aria-label={ko ? "2017년 실물 동화책의 앞표지·뒷표지·내지 사진" : "2017 physical-book photographs"}>
+        <div className={styles.bookPhotoGrid} aria-label={ko ? "2017년 첫판의 정리된 앞·뒷표지 이미지와 실제 내지 사진" : "2017 picture book: two cleaned cover images and one original interior photograph"}>
           {originalPhotos.map((photo) => <OriginalPhoto key={photo.src} photo={photo} locale={locale} />)}
         </div>
         <p className={styles.provenance}>{ko
-          ? "2017년 실물 책을 직접 촬영한 사진 3장 · 『너는 꿈이 뭐니?』(글·그림 조성연). 지금의 개정판과는 제목과 판본이 다릅니다."
-          : "Three photographs of the actual 2017 first edition of 『너는 꿈이 뭐니?』, written and illustrated by Cho Sungyeon. This is a different edition from the book available today."}
+          ? "2017년 실물 책을 바탕으로 한 표지 정리 이미지 2장과 촬영한 내지 사진 1장 · 『너는 꿈이 뭐니?』(글·그림 조성연). 원본 표지 사진은 별도로 보존되어 있습니다. 지금의 개정판과는 제목과 판본이 다릅니다."
+          : "The two covers are cleaned presentation images based on photographs of the actual 2017 first edition of 『너는 꿈이 뭐니?』; the interior is an original photograph. The untouched cover photos remain archived. This is a different edition from the one available today."}
         </p>
       </section>
     );
@@ -128,7 +129,7 @@ export function FirstEditionRecord({ locale, placement }: { locale: Locale; plac
         ? "그때 가장 아름다웠다고 떠올린 순간은 아이에게 잠자리 동화를 들려주던 시간이었다. 엄마는 글을 쓰고 그림을 그려 그 밤의 이야기를 책으로 만들었다."
         : "The moments she remembered most tenderly were the nights she told him stories before sleep. She wrote and drew so she could keep a part of those nights in a book."}
       </p>
-      <div className={styles.storyPhotoGrid} aria-label={ko ? "2017년 실물 책 세 장의 기록 사진" : "Three original book photographs"}>
+      <div className={styles.storyPhotoGrid} aria-label={ko ? "2017년 첫판의 정리된 표지 이미지 두 장과 실물 내지 사진" : "Two cleaned cover images and one original interior photograph"}>
         {originalPhotos.map((photo) => <OriginalPhoto key={photo.src} photo={photo} locale={locale} />)}
       </div>
       <div className={styles.memoryClose}>
@@ -144,8 +145,8 @@ export function FirstEditionRecord({ locale, placement }: { locale: Locale; plac
         </p>
       </div>
       <p className={styles.provenance}>{ko
-        ? "실제 2017년 초판의 앞표지, 뒷표지, 내지를 촬영한 원본 사진이다. 2017년 판권지에 따르면 6월 22일 인쇄, 6월 28일 발행됐다. 지금의 개정판 『내 꿈은 말이지?』·영어판 『Big Dreams in Every Color』와 구분한다. 사진을 누르면 크게 볼 수 있다."
-        : "These are photographs of the actual front cover, back cover, and an interior spread of the 2017 edition. Its imprint records printing on June 22 and publication on June 28, 2017. This is not the current revised edition, 『내 꿈은 말이지?』 / Big Dreams in Every Color. Select a photo to view the complete image."}
+        ? "2017년 초판 실물 사진을 바탕으로 앞·뒷표지의 주변 배경만 정리해 표시했습니다. 원본 표지 사진은 별도로 보존되어 있고, 펼친 내지는 실제 촬영 사진입니다. 당시 판권지에 따르면 6월 22일 인쇄, 6월 28일 발행됐습니다. 지금의 개정판 『내 꿈은 말이지?』·영어판 『Big Dreams in Every Color』와 구분합니다. 이미지를 누르면 크게 볼 수 있습니다."
+        : "The front and back covers shown here are cleaned presentation images based on photographs of the real 2017 edition; the original cover photos are preserved separately. The interior spread is an untouched photograph. The imprint records printing on June 22 and publication on June 28, 2017. This is not the current revised edition, 『내 꿈은 말이지?』 / Big Dreams in Every Color. Select an image to enlarge it."}
       </p>
     </section>
   );

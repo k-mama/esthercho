@@ -26,3 +26,8 @@ Three user-provided photographs of the original 2017 physical book: front cover,
 
 ## Acceptance
 Existing GitHub CI guards, lint, production build, photo asset inclusion and withdrawn-image exclusion. No separately billed browser automation.
+
+## 2026-11-22 Presentation cover update
+- Publisher-selected clean-background front and back cover images are displayed in Books and Story 16.
+- The genuine 2017 cover photographs (JPG) and original interior-spread photograph remain preserved. Visible provenance text distinguishes the presentation edits from untouched documentation.
+- Korean and English pages share the same image component.
