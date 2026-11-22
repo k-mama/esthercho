@@ -50,6 +50,13 @@ const originalEdition = read("src/components/first-edition-record.tsx");
 const storySixteen = read("src/components/esther-story-article.tsx");
 const bookLaunch = read("src/components/book-launch.tsx");
 assert.ok(originalEdition.includes("2017") && originalEdition.includes("너는 꿈이 뭐니?"), "Preserve 2017 first-edition provenance");
-assert.ok(originalEdition.includes("first-edition-author-note-2017.jpg") && originalEdition.includes("first-edition-imprint-2017.jpg"), "Preserve both original archival photos");
+const originalPhysicalPhotos = [
+  "original-2017-front-cover.jpg",
+  "original-2017-back-cover.jpg",
+  "original-2017-interior-spread.jpg",
+];
+assert.ok(originalPhysicalPhotos.every(name => originalEdition.includes(name)), "Display all three genuine 2017 book photos");
+assert.ok(!originalEdition.includes("first-edition-author-note-2017.jpg") && !originalEdition.includes("first-edition-imprint-2017.jpg"), "Do not display the two withdrawn pink-page photographs");
+assert.ok(originalEdition.includes("엄마라고 불릴 때 젤 행복한") && originalEdition.includes("아들,") && originalEdition.includes("2017년"), "Keep source-grounded first-edition author words as accessible text");
 assert.ok(storySixteen.includes('placement="story"') && bookLaunch.includes('placement="books"'), "Show source pages in Story 16 and preview on Books");
 assert.ok(archive.includes("개정한 책의 한국어 제목은") && archive.includes("The revised Korean title"), "Distinguish 2017 first edition from current revised book");

@@ -432,7 +432,7 @@ export const recordedStories: RecordedStory[] = [
         "아들이 어렸을 때 이런 말을 했다.",
         "“I dream of becoming a big black doggy.”",
         "커다란 검은 강아지가 되는 꿈. 나는 그 한마디에서 출발해 아들을 위한 동화책을 만들었다.",
-        "2017년, 『너는 꿈이 뭐니?』라는 제목으로 처음 책을 냈다. 책에는 아들과 이불 속에서 나누던 이야기를 오래 기억하고 싶다는 글도 남겼다.",
+        "2017년, 『너는 꿈이 뭐니?』라는 제목으로 처음 책을 냈다.",
         "세월이 흘러 아들은 성인이 되었다. 나는 그때 만든 동화책을 개정해 여러 언어로 펴냈다.",
         "개정한 책의 한국어 제목은 『내 꿈은 말이지?』이고, 영어판은 『Big Dreams in Every Color』다."
       ]
@@ -444,7 +444,7 @@ export const recordedStories: RecordedStory[] = [
         "When my son was little, he said something that stayed with me.",
         "“I dream of becoming a big black doggy.”",
         "That one sentence was the beginning of a picture book I made for him.",
-        "In 2017, I first published the book in Korean as 『너는 꿈이 뭐니?』. On its opening pages, I wrote about wanting to remember the bedtime stories we had shared.",
+        "In 2017, I first published the book in Korean as 『너는 꿈이 뭐니?』.",
         "Years later, after my son had grown up, I revised the book and published it in several languages.",
         "The revised Korean title is 『내 꿈은 말이지?』. The English edition is called Big Dreams in Every Color."
       ]
