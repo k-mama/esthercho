@@ -76,6 +76,12 @@ export function FirstEditionRecord({ locale, placement }: { locale: Locale; plac
               alt={ko ? "2017년 『너는 꿈이 뭐니?』 초판 판권. 글·그림 조성연, 2017년 6월 28일 발행" : "Unaltered photograph of the 2017 colophon naming Cho Sungyeon as writer and illustrator, published June 28, 2017"}/>
           </a>
           <figcaption>{ko ? "2017년 초판 · 글·그림 및 발행 기록" : "2017 first edition · authorship and publication record"}</figcaption>
+          <p className={styles.authorBio}>
+            {ko
+              ? "“남들이 볼 땐 형 같은 엄마라지만, 엄마라고 불릴 때 젤 행복한 아들바보 평범한 아줌마.”"
+              : "“They say I look more like my son's big brother than his mom. But nothing makes me happier than being called Mom. Just an ordinary woman crazy about her son.”"}
+          </p>
+          {!ko ? <p className={styles.bioTranslationNote}>English rendering of the 2017 printed author bio.</p> : null}
         </figure>
       </div>
       <p className={styles.sourceNote}>{ko

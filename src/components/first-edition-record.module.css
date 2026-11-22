@@ -78,3 +78,7 @@
 :global(html[lang="ko"]) .previewCopy h3 {
   font-family:var(--font-korean,sans-serif); word-break:keep-all;
 }
+
+.archive .authorBio { margin: 1.5rem 0 0; color: #33576e; font: 400 clamp(1rem,1.35vw,1.18rem)/1.85 var(--font-editorial,Georgia,serif); }
+.archive .bioTranslationNote { margin: .5rem 0 0; color: #778b99; font: 400 .73rem/1.6 var(--font-interface,sans-serif); }
+:global(html[lang="ko"]) .archive .authorBio { font-family: var(--font-korean,sans-serif); word-break:keep-all; }
