@@ -45,3 +45,11 @@ assert.ok(!july.includes("eating breakfast"), "Story 07 must not invent breakfas
 assert.ok(july.includes("지금까지도 엄마를 돌봐야") && july.includes("Even now"), "Restore author's ongoing care for mother");
 assert.ok(article.includes("BEFORE THAT JULY") && article.includes("초등학교 4학년"), "Navigation must preserve chronology");
 console.log("Story source-and-route guard passed: 18 unique stories, 3 featured, 14 further, exact quote and chronology preserved.");
+
+const originalEdition = read("src/components/first-edition-record.tsx");
+const storySixteen = read("src/components/esther-story-article.tsx");
+const bookLaunch = read("src/components/book-launch.tsx");
+assert.ok(originalEdition.includes("2017") && originalEdition.includes("너는 꿈이 뭐니?"), "Preserve 2017 first-edition provenance");
+assert.ok(originalEdition.includes("first-edition-author-note-2017.jpg") && originalEdition.includes("first-edition-imprint-2017.jpg"), "Preserve both original archival photos");
+assert.ok(storySixteen.includes('placement="story"') && bookLaunch.includes('placement="books"'), "Show source pages in Story 16 and preview on Books");
+assert.ok(archive.includes("개정한 책의 한국어 제목은") && archive.includes("The revised Korean title"), "Distinguish 2017 first edition from current revised book");

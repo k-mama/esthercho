@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { type RecordedStory, type StoryLocale, recordedStories, storyHref, storyIndex, recommendedReadingOrder } from "@/content/esther-story-archive";
 import { bigDreamsAuthorWish } from "@/content/big-dreams-author-wish";
+import { FirstEditionRecord } from "@/components/first-edition-record";
 import styles from "./esther-story-article.module.css";
 
 type Props = { story: RecordedStory; locale: StoryLocale };
@@ -75,6 +76,7 @@ export function EstherStoryArticle({ story, locale }: Props) {
               </div>
             </figure>
           ) : null}
+          {story.number === "16" ? <FirstEditionRecord locale={locale} placement="story" /> : null}
           {story.number === "16" ? (
             <figure className={styles.storyWish} aria-label={ko ? "작가가 이 그림책에 담고 싶은 마음" : "The wish Esther wants at the heart of the picture book"}>
               <figcaption className={styles.storyWishLabel}>{ko ? "작가가 이 동화의 핵심으로 삼고 싶다고 밝힌 말" : "ESTHER’S WISH FOR THIS STORY"}</figcaption>

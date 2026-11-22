@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { bigDreamsAuthorWish } from "@/content/big-dreams-author-wish";
+import { FirstEditionRecord } from "@/components/first-edition-record";
 import styles from "./book-launch.module.css";
 
 type Locale = "en" | "ko";
@@ -192,6 +193,8 @@ export function BookLaunch({ locale, placement }: { locale: Locale; placement: P
           </figure>
         </div>
       </div>
+
+      {placement === "books" && <FirstEditionRecord locale={locale} placement="books" />}
 
       {placement === "books" && (
         <aside className={`container ${styles.authorWish}`} aria-label={locale === "ko" ? "작가의 그림책 메시지" : "Author's wish for the picture book"}>
