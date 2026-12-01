@@ -46,16 +46,16 @@ export const editorialPtBr = {
         aria: "Assistir ao vídeo da aventura do carro amarelo"
       }
     ],
-    manuscriptKicker: "MANUSCRITO EM PREPARAÇÃO",
-    manuscriptStatus: "Em andamento",
+    manuscriptKicker: "EDIÇÕES PUBLICADAS",
+    manuscriptStatus: "Disponível em inglês e espanhol",
     manuscriptDeck: "Reflexões pessoais sobre a fé, nascidas de manhãs comuns. A Bíblia ali, pertinho dos pratos do café.",
-    manuscriptBody: "Tem manhã que começa com uma oração. Em outras, Esther está impaciente, ri de si mesma ou carrega uma pergunta que ainda não sabe responder. Com a Bíblia por perto, vai escrevendo sobre essas coisas. Primeiro será concluída a edição em inglês; depois, as traduções.",
+    manuscriptBody: "Tem manhã que começa com uma oração. Em outras, Esther está impaciente, ri de si mesma ou carrega uma pergunta sem resposta. Com a Bíblia por perto, escreve sobre essas coisas. As edições em inglês e espanhol já estão disponíveis em livro de capa comum e eBook Kindle.",
     manuscriptLink: "Continuar à mesa do café da manhã",
-    manuscriptFactsHeading: "Sobre o manuscrito",
+    manuscriptFactsHeading: "Sobre o livro",
     manuscriptFacts: [
       ["Idioma do manuscrito original", "Coreano"],
       ["Gênero", "Reflexões e ensaios pessoais sobre a fé cristã"],
-      ["Lançamento", "Data ainda não definida"]
+      ["Lançamento", "Inglês e espanhol · Capa comum e Kindle"]
     ],
     makingHeading: "As manhãs que vieram antes da capa.",
     makingIntro: [
