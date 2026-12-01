@@ -26,16 +26,16 @@ export const editorialEs = {
       { label: "OTRA HISTORIA EN POCOS SEGUNDOS", title: "Corazones pequeños. Sueños enormes.", description: "Un niño sueña con ser un perro negro, grande y valiente. Hay sueños imposibles que nunca olvidamos.", aria: "Ver el segundo video del álbum ilustrado" },
       { label: "UNA AVENTURA EN MINIATURA", title: "Dar la vuelta al mundo y volver a cenar.", description: "Un auto amarillo, un gran plan y una idea de aventura que solo se le puede ocurrir a un niño.", aria: "Ver el video de la aventura del auto amarillo" }
     ],
-    manuscriptKicker: "MANUSCRITO EN PREPARACIÓN",
-    manuscriptStatus: "En proceso",
+    manuscriptKicker: "LIBRO YA PUBLICADO",
+    manuscriptStatus: "Disponible en inglés y español",
     manuscriptDeck: "Reflexiones de fe nacidas de mañanas corrientes, con la Biblia junto a los platos del desayuno.",
-    manuscriptBody: "Algunas mañanas empiezan con una oración. Otras traen impaciencia, alguna ocurrencia que hace reír a Esther o una pregunta que todavía no sabe responder. Con la Biblia cerca, escribe sobre todo eso. Primero se está terminando la versión inglesa del manuscrito; después vendrán las traducciones.",
+    manuscriptBody: "Algunas mañanas empiezan con una oración. Otras traen impaciencia, algo que hace reír a Esther o una pregunta sin respuesta. Con la Biblia cerca, escribe sobre todo eso. Las ediciones en inglés y en español ya están disponibles en tapa blanda y Kindle.",
     manuscriptLink: "Seguir leyendo desde la mesa del desayuno",
-    manuscriptFactsHeading: "Sobre el manuscrito",
+    manuscriptFactsHeading: "Sobre el libro",
     manuscriptFacts: [
       ["Idioma del manuscrito original", "Coreano"],
       ["Formato", "Ensayos y meditaciones personales de fe cristiana"],
-      ["Publicación", "Fecha por confirmar"]
+      ["Publicación", "Inglés y español · Tapa blanda y Kindle"]
     ],
     makingHeading: "Las mañanas que hay detrás de la portada.",
     makingIntro: [
