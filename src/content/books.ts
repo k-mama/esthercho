@@ -2,20 +2,20 @@ export const featuredBook = {
   slug: "manna-on-the-table",
   title: "Manna on the Table",
   status: {
-    en: "In progress",
-    ko: "원고 작업 중",
+    en: "Published in English and Spanish",
+    ko: "영어·스페인어판 출간",
   },
   eyebrow: {
-    en: "CURRENT MANUSCRIPT",
-    ko: "현재 원고",
+    en: "DEVOTIONAL BOOK · NOW AVAILABLE",
+    ko: "묵상 에세이 · 출간",
   },
   deck: {
-    en: "A devotional manuscript drawn from ordinary mornings, with Scripture beside the breakfast dishes.",
-    ko: "신앙은 진심이지만 하루는 늘 정돈되어 있지 않은 자리에서 쓴 묵상 원고입니다.",
+    en: "Literary devotional essays from ordinary mornings, with Scripture beside the breakfast dishes.",
+    ko: "아침 식탁에서 말씀을 읽으며 써 내려간 신앙과 일상의 기록입니다.",
   },
   description: {
-    en: "Some mornings begin with prayer. Others bring an impatient thought, something that makes Esther laugh, or a question she is still carrying. She writes about those moments with Scripture close at hand. The English manuscript is being completed first, with translations planned afterward.",
-    ko: "그 자리에서 써 내려간 매일의 묵상을 모읍니다. 기도에서 시작하는 날도 있고, 조급함이나 웃음, 걱정, 쉽게 끝나지 않는 질문에서 시작하는 날도 있습니다. 영어 원고를 먼저 완성하고, 이를 바탕으로 다른 언어판도 준비할 예정입니다.",
+    en: "Some mornings begin with prayer. Others bring an impatient thought, something that makes Esther laugh, or a question she is still carrying. She writes about those moments with Scripture close at hand. English and Spanish editions are now available in paperback and Kindle eBook.",
+    ko: "그 자리에서 써 내려간 묵상을 모았습니다. 기도에서 시작하는 날도 있고, 조급함이나 웃음, 걱정, 쉽게 끝나지 않는 질문에서 시작하는 날도 있습니다. 영어판과 스페인어판이 종이책과 Kindle 전자책으로 출간되었습니다.",
   },
   details: {
     language: {
@@ -44,8 +44,8 @@ export const featuredBook = {
         ko: "출간",
       },
       value: {
-        en: "To be confirmed",
-        ko: "미정",
+        en: "English & Spanish · Paperback & Kindle",
+        ko: "영어·스페인어 · 종이책·Kindle",
       },
     },
   },
