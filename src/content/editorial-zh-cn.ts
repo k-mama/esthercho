@@ -42,12 +42,12 @@ export const editorialZhCn = {
         "aria": "播放黄色小车冒险视频"
       }
     ],
-    "manuscriptKicker": "正在创作的手稿",
-    "manuscriptStatus": "写作中",
+    "manuscriptKicker": "已出版的版本",
+    "manuscriptStatus": "英文版与西班牙文版已出版",
     "manuscriptDeck": "寻常清晨写下的信仰随笔。圣经就放在早餐盘子旁边。",
-    "manuscriptBody": "有的早晨从祷告开始，有的却带着急躁、让 Esther 自己都忍不住笑的小事，或仍然没有答案的问题。她把圣经放在手边，一点点写下这些日子。英文版将先完成，其他语言的翻译随后进行。",
+    "manuscriptBody": "有的早晨从祷告开始，有的却带着急躁、让 Esther 自己都忍不住笑的小事，或仍然没有答案的问题。她把圣经放在手边，一点点写下这些日子。英文版与西班牙文版现已推出平装书和 Kindle 电子书。",
     "manuscriptLink": "读读早餐桌边的故事",
-    "manuscriptFactsHeading": "关于这部手稿",
+    "manuscriptFactsHeading": "关于这本书",
     "manuscriptFacts": [
       [
         "原稿原文语言",
@@ -59,7 +59,7 @@ export const editorialZhCn = {
       ],
       [
         "出版时间",
-        "尚未确定"
+        "英语、西班牙语 · 平装书与 Kindle"
       ]
     ],
     "makingHeading": "书封背后，是许许多多个早晨。",
