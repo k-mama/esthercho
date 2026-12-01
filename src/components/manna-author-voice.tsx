@@ -4,7 +4,7 @@ import { mannaAuthorVoice } from "@/content/manna-author-voice";
 import styles from "./manna-author-voice.module.css";
 
 /** Site excerpts of the author’s confirmed original Korean reflections.
- * We do not claim the extracts are final pages of the unpublished book.
+ * These are not presented as verbatim excerpts of any particular published edition.
  */
 export function MannaAuthorVoice({locale,placement}:{locale:SiteLocale;placement:"books"|"notes"}) {
   const t=mannaAuthorVoice[locale];
