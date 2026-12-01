@@ -26,16 +26,16 @@ export const editorialIt = {
       { label: "UN’ALTRA PICCOLA STORIA", title: "Cuori piccoli. Sogni grandi.", description: "Un bambino sogna di diventare un cane nero, enorme e coraggioso. A volte sono proprio i sogni impossibili a restarci nel cuore.", aria: "Guarda il secondo video dell’albo illustrato" },
       { label: "UNA PICCOLA AVVENTURA", title: "Il giro del mondo, poi a casa per cena.", description: "Un’auto gialla, un progetto grandissimo e quell’idea di avventura che solo un bambino può avere.", aria: "Guarda il video dell’avventura con l’auto gialla" }
     ],
-    manuscriptKicker: "MANOSCRITTO IN LAVORAZIONE",
-    manuscriptStatus: "In lavorazione",
+    manuscriptKicker: "EDIZIONI PUBBLICATE",
+    manuscriptStatus: "Disponibile in inglese e spagnolo",
     manuscriptDeck: "Riflessioni personali nate da mattine qualsiasi, con la Bibbia accanto ai piatti della colazione.",
-    manuscriptBody: "Ci sono mattine che iniziano con una preghiera. Altre con un momento d’impazienza, qualcosa che fa sorridere Esther o una domanda che non ha ancora trovato risposta. Esther ne scrive tenendo vicino le Scritture. Prima verrà completata la versione inglese del manoscritto; seguiranno le traduzioni.",
+    manuscriptBody: "Ci sono mattine che iniziano con una preghiera. Altre con un momento d’impazienza, qualcosa che fa sorridere Esther o una domanda senza risposta. Esther ne scrive tenendo vicino le Scritture. Le edizioni in inglese e spagnolo sono disponibili in brossura e in formato Kindle.",
     manuscriptLink: "Leggi dalla tavola della colazione",
-    manuscriptFactsHeading: "Il manoscritto",
+    manuscriptFactsHeading: "Il libro",
     manuscriptFacts: [
       ["Lingua del manoscritto originale", "Coreano"],
       ["Genere", "Meditazioni e saggi personali sulla fede cristiana"],
-      ["Pubblicazione", "Data da definire"]
+      ["Pubblicazione", "Inglese e spagnolo · Brossura e Kindle"]
     ],
     makingHeading: "Le mattine dietro la copertina.",
     makingIntro: [
