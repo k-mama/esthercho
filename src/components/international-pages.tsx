@@ -6,6 +6,7 @@ import { HomeHeroVideo } from "@/app/home-hero-video";
 import { ChildhoodHeroCaption } from "@/components/childhood-home-story";
 import { ChildhoodArchiveSections } from "@/components/childhood-archive-sections";
 import { MannaAuthorVoice } from "@/components/manna-author-voice";
+import { MannaEditions } from "@/components/manna-editions";
 import { MalaysiaYears } from "@/components/malaysia-years";
 import "@/app/archive/archive.css";
 import type { TranslationLocale } from "@/config/languages";
@@ -224,6 +225,7 @@ function IntlBooks({locale}:{locale:TranslationLocale}) {
       <p className="intl-wide-copy">{e.books.manuscriptDeck}</p>
       <p>{e.books.manuscriptBody}</p>
       <Link className="intl-more" href={localizedHref(locale,"/notes")}>{e.books.manuscriptLink} ↗</Link>
+      <MannaEditions locale={locale} />
       <h3>{e.books.manuscriptFactsHeading}</h3>
       <dl className="intl-manuscript-facts">
         {e.books.manuscriptFacts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
