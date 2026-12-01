@@ -15,7 +15,7 @@ export const mannaAuthorVoice: Record<SiteLocale, {bookLabel:string; bookQuote:s
   },
   "ko": {
     "bookLabel": "조성연 작가가 직접 쓴 글에서",
-    "bookQuote": "살아보니 내 인생 곳곳에 복음이 숨어 있었습니다. 그 복음을 하나씩 발견하며 하나님을 조금씩 알아가는 것이 이제는 내 인생에서 가장 재미있는 일이 되었습니다.",
+    "bookQuote": "살아보니 삶의 곳곳에 복음이 숨어 있었습니다. 그 복음을 하나씩 발견하며 하나님을 조금씩 알아가는 것이 이제는 내 인생에서 가장 재미있는 일이 되었습니다.",
     "noteLabel": "작가의 묵상에서",
     "noteTitle": "문득 떠오른 왕자 이야기",
     "noteQuote": "어린 시절 읽었던 동화에는 언제나 고난에 빠진 주인공을 구하러 오는 왕자가 있었습니다. 오늘 디도서를 읽다가 문득 그 이야기들이 떠올랐습니다. 아무것도 할 수 없던 우리를 먼저 찾아오셔서 구원하신 예수 그리스도. 어쩌면 내가 그토록 기다렸던 왕자는 처음부터 그분이었는지도 모르겠습니다.",
@@ -33,7 +33,7 @@ export const mannaAuthorVoice: Record<SiteLocale, {bookLabel:string; bookQuote:s
   },
   "es": {
     "bookLabel": "En palabras de Esther",
-    "bookQuote": "Con los años he descubierto que el evangelio estaba escondido en los rincones más inesperados de mi vida. Encontrarlo poco a poco y conocer un poco más a Dios se ha convertido en lo más interesante de vivir.",
+    "bookQuote": "Con los años he descubierto que el evangelio estaba escondido en los rincones más inesperados de la vida. Encontrarlo poco a poco y conocer un poco más a Dios se ha convertido en lo más interesante de vivir.",
     "noteLabel": "Del cuaderno de Esther",
     "noteTitle": "El príncipe que recordé",
     "noteQuote": "En los cuentos de mi infancia siempre aparecía un príncipe para rescatar a quien estaba en apuros. Hoy, mientras leía la carta a Tito, me acordé de aquellas historias. Jesucristo vino a buscarnos primero, cuando nosotros no podíamos hacer nada para salvarnos. Tal vez Él era el príncipe al que llevaba tanto tiempo esperando.",
@@ -42,7 +42,7 @@ export const mannaAuthorVoice: Record<SiteLocale, {bookLabel:string; bookQuote:s
   },
   "fr": {
     "bookLabel": "Les mots d’Esther",
-    "bookQuote": "En avançant dans la vie, j’ai découvert que l’Évangile se cachait dans des recoins inattendus de mon existence. Retrouver ces traces une à une et apprendre à connaître Dieu un peu mieux est devenu ce qui me passionne le plus.",
+    "bookQuote": "En avançant dans la vie, j’ai découvert que l’Évangile se cachait dans des recoins inattendus de la vie. Retrouver ces traces une à une et apprendre à connaître Dieu un peu mieux est devenu ce qui me passionne le plus.",
     "noteLabel": "Dans le carnet d’Esther",
     "noteTitle": "Ce prince auquel j’ai repensé",
     "noteQuote": "Dans les contes de mon enfance, un prince finissait toujours par venir sauver celui ou celle qui était en détresse. Aujourd’hui, en lisant l’épître à Tite, ces histoires me sont revenues. Jésus-Christ est venu nous chercher le premier, alors que nous ne pouvions rien faire pour nous sauver. Peut-être était-ce lui, depuis le début, le prince que j’attendais.",
@@ -51,7 +51,7 @@ export const mannaAuthorVoice: Record<SiteLocale, {bookLabel:string; bookQuote:s
   },
   "it": {
     "bookLabel": "Con le parole di Esther",
-    "bookQuote": "Con il passare degli anni ho scoperto che il Vangelo si nascondeva negli angoli più impensati della mia vita. Trovarne le tracce, una alla volta, e conoscere Dio un po’ meglio è diventata la cosa più interessante della mia vita.",
+    "bookQuote": "Con il passare degli anni ho scoperto che il Vangelo si nascondeva negli angoli più impensati della vita. Trovarne le tracce, una alla volta, e conoscere Dio un po’ meglio è diventata la cosa più interessante della mia vita.",
     "noteLabel": "Dal quaderno di Esther",
     "noteTitle": "Il principe che mi è tornato in mente",
     "noteQuote": "Nelle fiabe che leggevo da bambina arrivava sempre un principe a salvare chi era in difficoltà. Oggi, leggendo la lettera a Tito, mi sono tornate in mente quelle storie. Gesù Cristo è venuto a cercarci per primo, quando noi non potevamo fare nulla per salvarci. Forse era Lui, fin dall’inizio, il principe che aspettavo.",
@@ -69,7 +69,7 @@ export const mannaAuthorVoice: Record<SiteLocale, {bookLabel:string; bookQuote:s
   },
   "pt-br": {
     "bookLabel": "Nas palavras da Esther",
-    "bookQuote": "Com o passar dos anos, fui descobrindo que o evangelho estava escondido nos cantinhos mais inesperados da minha vida. Encontrá-lo aos poucos e conhecer um pouco mais a Deus se tornou a parte mais interessante de viver.",
+    "bookQuote": "Com o passar dos anos, fui descobrindo que o evangelho estava escondido nos cantinhos mais inesperados da vida. Encontrá-lo aos poucos e conhecer um pouco mais a Deus se tornou a parte mais interessante de viver.",
     "noteLabel": "Do caderno da Esther",
     "noteTitle": "O príncipe de quem me lembrei",
     "noteQuote": "Nos contos de fadas da minha infância, sempre aparecia um príncipe para salvar quem estava em perigo. Hoje, lendo a carta a Tito, me lembrei dessas histórias. Jesus Cristo veio nos procurar primeiro, quando não podíamos fazer nada para nos salvar. Talvez Ele fosse, desde o começo, o príncipe por quem eu tanto esperava.",
