@@ -26,16 +26,16 @@ export const editorialFr = {
       { label: "UNE AUTRE PETITE HISTOIRE", title: "De petits cœurs. De grands rêves.", description: "Un garçon s’imagine en grand chien noir, brave et intrépide. Certains rêves impossibles sont ceux qui nous restent le plus longtemps.", aria: "Voir la deuxième bande-annonce de l’album" },
       { label: "UNE MINI-AVENTURE", title: "Faire le tour du monde, puis rentrer dîner.", description: "Une voiture jaune, un projet immense et une idée de l’aventure qui n’appartient qu’à l’enfance.", aria: "Voir la vidéo de la voiture jaune" }
     ],
-    manuscriptKicker: "MANUSCRIT EN COURS",
-    manuscriptStatus: "En cours d’écriture",
+    manuscriptKicker: "ÉDITIONS PUBLIÉES",
+    manuscriptStatus: "Disponible en anglais et en espagnol",
     manuscriptDeck: "Des méditations personnelles nées de matins ordinaires, la Bible posée près des assiettes du petit-déjeuner.",
-    manuscriptBody: "Certains matins commencent par une prière. D’autres par une impatience, une pensée qui fait rire Esther ou une question qu’elle porte encore. Elle écrit depuis cet endroit-là, les Écritures tout près. La version anglaise du manuscrit est en cours de finalisation ; d’autres langues viendront ensuite.",
+    manuscriptBody: "Certains matins commencent par une prière. D’autres par une impatience, une pensée qui fait rire Esther ou une question qu’elle porte encore. Elle écrit depuis cet endroit-là, les Écritures tout près. Les éditions anglaise et espagnole sont disponibles en livre broché et en ebook Kindle.",
     manuscriptLink: "Lire du côté de la table du matin",
-    manuscriptFactsHeading: "À propos du manuscrit",
+    manuscriptFactsHeading: "À propos du livre",
     manuscriptFacts: [
       ["Langue du manuscrit original", "Coréen"],
       ["Genre", "Méditations et essais personnels sur la foi chrétienne"],
-      ["Publication", "Date encore à confirmer"]
+      ["Publication", "Anglais et espagnol · Broché et Kindle"]
     ],
     makingHeading: "Les matins qui se cachent derrière la couverture.",
     makingIntro: [
