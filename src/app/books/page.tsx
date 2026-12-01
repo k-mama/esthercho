@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BookLaunch } from "@/components/book-launch";
 import { MannaMaking } from "@/components/manna-making";
 import { MannaAuthorVoice } from "@/components/manna-author-voice";
+import { MannaEditions } from "@/components/manna-editions";
 import { PageCover } from "@/components/page-cover";
 import { featuredBook } from "@/content/books";
 import styles from "./books.module.css";
@@ -10,7 +11,7 @@ import styles from "./books.module.css";
 export const metadata: Metadata = {
   title: "Beyond the Garden",
   description:
-    "Discover Big Dreams in Every Color, a picture book by Sung Yeon Cho, alongside other books and works in progress.",
+    "Discover Esther Cho’s books, including Big Dreams in Every Color and the English and Spanish editions of Manna on the Table.",
 };
 
 const facts = [
@@ -25,7 +26,7 @@ export default function BooksPage() {
       <PageCover
         eyebrow="BOOKS"
         title="Beyond the Garden"
-        description="Picture books and works in progress by Esther Cho."
+        description="Picture books and devotional writing by Esther Cho."
         image="/media/covers/books-cover-final-20260802.webp"
         mobileImage="/media/covers/books-cover-final-20260802.webp"
         alt="Esther Cho reading an open thick book with a black cover at a softly sunlit table with a blue porcelain mug and purple orchids"
@@ -57,6 +58,7 @@ export default function BooksPage() {
             </Link>
           </div>
         </div>
+        <div className="container"><MannaEditions locale="en" /></div>
       </section>
 
       <MannaAuthorVoice locale="en" placement="books" />
@@ -65,7 +67,7 @@ export default function BooksPage() {
       <section className={styles.detailsSection} aria-labelledby="project-notes-title">
         <div className={`container ${styles.detailsInner}`}>
           <h2 id="project-notes-title" className={styles.detailsHeading}>
-            About the manuscript
+            About the book
           </h2>
           <dl className={styles.projectFacts}>
             {facts.map((item) => (
