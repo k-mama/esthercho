@@ -26,16 +26,16 @@ export const editorialDe = {
       { label: "NOCH EINE KLEINE GESCHICHTE", title: "Kleine Herzen. Große Träume.", description: "Ein Junge möchte ein großer, mutiger schwarzer Hund sein. Manche Träume bleiben gerade deshalb im Gedächtnis, weil sie unmöglich erscheinen.", aria: "Zweiten Bilderbuch-Trailer ansehen" },
       { label: "EIN KLEINES ABENTEUER", title: "Einmal um die Welt – zum Abendessen zurück.", description: "Ein gelbes Auto und ein ziemlich großer Plan. Für die Fantasie eines Kindes ist das überhaupt kein Widerspruch.", aria: "Bilderbuch-Trailer mit dem gelben Auto ansehen" }
     ],
-    manuscriptKicker: "AKTUELLES MANUSKRIPT",
-    manuscriptStatus: "In Arbeit",
+    manuscriptKicker: "VERÖFFENTLICHTE AUSGABEN",
+    manuscriptStatus: "Auf Englisch und Spanisch erschienen",
     manuscriptDeck: "Persönliche Glaubensbetrachtungen aus gewöhnlichen Morgenstunden. Zwischen Frühstücksgeschirr und Bibel.",
-    manuscriptBody: "Manche Morgen beginnen mit einem Gebet. An anderen ist Esther ungeduldig, muss über sich selbst lachen oder trägt eine Frage mit sich herum, auf die sie noch keine Antwort hat. Mit der Bibel in Reichweite schreibt sie genau darüber. Zuerst wird die englische Ausgabe fertiggestellt; weitere Sprachen sind geplant.",
+    manuscriptBody: "Manche Morgen beginnen mit einem Gebet. An anderen ist Esther ungeduldig, muss über sich selbst lachen oder trägt eine Frage mit sich herum, auf die sie noch keine Antwort hat. Mit der Bibel in Reichweite schreibt sie darüber. Die englische und die spanische Ausgabe sind als Taschenbuch und Kindle-E-Book erhältlich.",
     manuscriptLink: "Am Frühstückstisch weiterlesen",
-    manuscriptFactsHeading: "Zum Manuskript",
+    manuscriptFactsHeading: "Über das Buch",
     manuscriptFacts: [
       ["Sprache des Originalmanuskripts", "Koreanisch"],
       ["Form", "Persönliche christliche Meditationen und Essays"],
-      ["Erscheinungstermin", "Steht noch nicht fest"]
+      ["Erscheinungstermin", "Englisch und Spanisch · Taschenbuch und Kindle"]
     ],
     makingHeading: "Die Morgenstunden hinter dem Buchcover.",
     makingIntro: [
