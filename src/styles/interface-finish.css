@@ -461,3 +461,18 @@ html {
     transition: none;
   }
 }
+
+/* Official author Instagram: visible, understated link on the dark footer. */
+.site-footer .site-footer-instagram-link {
+  color: rgba(238, 245, 248, 0.86);
+  text-decoration-color: rgba(205, 225, 236, 0.52);
+  overflow-wrap: anywhere;
+}
+.site-footer .site-footer-instagram-link:hover {
+  color: #ffffff;
+  text-decoration-color: #ffffff;
+}
+.site-footer .site-footer-instagram-link:focus-visible {
+  outline: 2px solid rgba(238, 245, 248, 0.9);
+  outline-offset: 4px;
+}
