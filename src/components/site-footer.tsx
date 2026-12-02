@@ -31,6 +31,15 @@ export function SiteFooter() {
           >
             {copy.amazonAuthor} <span aria-hidden="true">↗</span>
           </a>
+          <a
+            className="site-footer-author-link site-footer-instagram-link"
+            href="https://www.instagram.com/unniestable/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Esther Cho Instagram @unniestable"
+          >
+            Instagram · @unniestable <span aria-hidden="true">↗</span>
+          </a>
           <p className="site-footer-copyright">© 2026 Esther Cho</p>
         </section>
 
