@@ -59,6 +59,12 @@ export function SiteFooter() {
           <a href="mailto:emmaestro123@gmail.com">
             emmaestro123@gmail.com
           </a>
+          <span aria-hidden="true"> · </span>
+          <a href="/privacy/">Privacy</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/terms/">Terms</a>
+          <span aria-hidden="true"> · </span>
+          <a href="/data-deletion/">Data deletion</a>
         </p>
       </div>
     </footer>
