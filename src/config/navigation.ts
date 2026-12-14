@@ -1,6 +1,7 @@
 const englishPrimaryNavigation = [
   { title: "STORIES", href: "/stories/" },
   { title: "BOOKS", href: "/books/" },
+  { title: "JOURNAL", href: "/journal/" },
   { title: "STUDIO", href: "/studio/" },
   { title: "ESTHER", href: "/about/" },
 ];
@@ -8,6 +9,7 @@ const englishPrimaryNavigation = [
 const koreanPrimaryNavigation = [
   { title: "이야기", href: "/ko/stories/" },
   { title: "책", href: "/ko/books/" },
+  { title: "작가의 오늘", href: "/ko/journal/" },
   { title: "작업실", href: "/ko/studio/" },
   { title: "조성연", href: "/ko/about/" },
 ];

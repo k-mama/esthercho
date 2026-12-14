@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { supportedLocales, languageNames, localeInterface, localeFromPath, normalizeContentPath, localizedHref, htmlLanguage } from "@/config/languages";
+import { journalCopy } from "@/content/journal";
 
 function GlobeIcon() {
   return (
@@ -44,9 +45,13 @@ export function SiteHeader() {
 
   const isHome = normalizeContentPath(pathname) === "";
 
-  const navItems = localeCopy.primary.map((title, index) => ({
-    title, href: localizedHref(locale, ["/stories", "/books", "/studio", "/about"][index])
-  }));
+  const navItems = [
+    { title: localeCopy.primary[0], href: localizedHref(locale, "/stories") },
+    { title: localeCopy.primary[1], href: localizedHref(locale, "/books") },
+    { title: journalCopy[locale].nav, href: localizedHref(locale, "/journal") },
+    { title: localeCopy.primary[2], href: localizedHref(locale, "/studio") },
+    { title: localeCopy.primary[3], href: localizedHref(locale, "/about") },
+  ];
   const roomItems = localeCopy.rooms.map((title, index) => ({
     title, href: localizedHref(locale, ["/notes", "/archive"][index])
   }));
@@ -135,7 +140,7 @@ export function SiteHeader() {
 
         <nav
           className="site-header-nav-desktop"
-          aria-label={localeCopy.primary.join(", ")}
+          aria-label={navItems.map((item) => item.title).join(", ")}
         >
           <ul>
             {navItems.map((item) => {
