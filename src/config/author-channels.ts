@@ -10,5 +10,8 @@ export const authorChannels = {
   youtube: "https://www.youtube.com/@SungYeonChoBooks",
   instagram: "https://www.instagram.com/unniestable/",
   instagramHandle: "@unniestable",
+  // Personal account: not included in the public footer or auto-imported feed without separate editorial approval.
+  personalInstagram: "https://www.instagram.com/esthercho0124/",
+  personalInstagramHandle: "@esthercho0124",
   youtubeHandle: "@SungYeonChoBooks",
 } as const;
