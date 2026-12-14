@@ -79,11 +79,11 @@ export const journalPosts: readonly JournalPost[] = [
     contentType: "video",
   },
   {
-    source: "authorInstagram", sourceId: "Dgr1n9fSQiZ",
-    permalink: "https://www.instagram.com/reel/Dgr1n9fSQiZ/",
-    publishedAt: "2026-12-08T10:56:12.000Z",
-    excerpt: "A little wonder from my picture book, BIG DREAMS IN EVERY COLOR.",
-    contentType: "video",
+    source: "authorInstagram", sourceId: "Dgv01ibknEe",
+    permalink: "https://www.instagram.com/p/Dgv01ibknEe/",
+    publishedAt: "2026-12-10T00:05:20.000Z",
+    excerpt: "It’s been raining steadily since Sunday, as if the monsoon season were back.",
+    contentType: "carousel",
   },
   {
     source: "youtube", sourceId: "59HU5ARDET0",
