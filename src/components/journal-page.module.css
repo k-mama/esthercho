@@ -506,3 +506,90 @@
 @media (prefers-reduced-motion: reduce) {
   .journalPage *, .journalPage *::before, .journalPage *::after { transition-duration: 0.01ms; }
 }
+
+/* Verified source posts; remote embeds load only after a direct reader action. */
+.postCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d5dfdd;
+  background: #fafaf7;
+}
+.postVisual {
+  height: clamp(205px, 22vw, 285px);
+  background: linear-gradient(135deg, #d9e4e6, #d4d8d2);
+  position: relative;
+  overflow: hidden;
+}
+.postCard:nth-child(3n + 2) .postVisual { background: linear-gradient(140deg, #ebe3d7, #c9d8df); }
+.postCard:nth-child(3n + 3) .postVisual { background: linear-gradient(150deg, #d2e0e6, #d9d5cf); }
+.postPlayer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 1rem;
+  padding: 1rem;
+  border: 0;
+  background-size: cover;
+  background-position: center;
+  background-color: transparent;
+  color: #24465b;
+  cursor: pointer;
+  transition: filter 160ms ease;
+}
+.postPlayer:hover { filter: contrast(1.09) saturate(1.1); }
+.postPlayer[style] { color: white; }
+.postPlayGlyph {
+  display: grid;
+  place-items: center;
+  width: 3.7rem;
+  height: 3.7rem;
+  padding-left: 0.2rem;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  color: inherit;
+  background: rgba(255,255,255,.22);
+  font-size: 1.25rem;
+}
+.postPlayText { font-size: .68rem; letter-spacing: .15em; font-weight: 700; }
+.postFrame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.postBody { flex: 1; display: flex; flex-direction: column; gap: .68rem; padding: clamp(1.3rem, 2.5vw, 1.9rem); }
+.postBody h3 {
+  max-width: 37ch;
+  margin: 0;
+  color: var(--journal-navy);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.16rem, 1.7vw, 1.55rem);
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.postDate { color: #647681; font-size: .7rem; line-height: 1.5; }
+.postBody .accountLink { display: inline-flex; gap: .45rem; margin-top: auto; }
+.channelLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-top: 2.7rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(71,102,119,.25);
+}
+.channelLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #29495e;
+  font-size: .7rem;
+  text-decoration: none;
+  line-height: 1.65;
+}
+.channelLinks a span:first-child { color: #677c88; }
+.channelLinks a strong { font-weight: 600; }
+.channelLinks a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .postVisual { height: 240px; }
+}
