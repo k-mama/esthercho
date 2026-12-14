@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { localeFromPath, localeInterface } from "@/config/languages";
+import { authorChannels } from "@/config/author-channels";
 
 export function SiteFooter() {
   const pathname = usePathname();
@@ -25,20 +26,29 @@ export function SiteFooter() {
           <p className="site-footer-description">{copy.officialSite}</p>
           <a
             className="site-footer-author-link"
-            href="https://www.amazon.com/author/sungyeoncho"
+            href={authorChannels.amazonAuthor}
             target="_blank"
             rel="noopener noreferrer"
           >
             {copy.amazonAuthor} <span aria-hidden="true">↗</span>
           </a>
           <a
-            className="site-footer-author-link site-footer-instagram-link"
-            href="https://www.instagram.com/unniestable/"
+            className="site-footer-author-link site-footer-social-link"
+            href={authorChannels.instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Esther Cho Instagram @unniestable"
           >
             Instagram · @unniestable <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            className="site-footer-author-link site-footer-social-link"
+            href={authorChannels.youtube}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Esther Cho YouTube channel @SungYeonChoBooks"
+          >
+            YouTube · @SungYeonChoBooks <span aria-hidden="true">↗</span>
           </a>
           <p className="site-footer-copyright">© 2026 Esther Cho</p>
         </section>
