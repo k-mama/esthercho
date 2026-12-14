@@ -15,7 +15,7 @@ export type JournalPost = {
   sourceId: string;
   permalink: string;
   publishedAt: string; // original ISO-8601 timestamp, not the sync time
-  excerpt: string; // exact excerpt from the public original, not AI-generated copy
+  excerpt: string; // excerpt from the verified public caption, or empty when unavailable (UI uses a neutral label)
   contentType: "image" | "carousel" | "video";
   // Only optimized local /media/journal/ paths, never uncontrolled remote images.
   localPreview?: string;
@@ -49,6 +49,20 @@ export const journalPosts: readonly JournalPost[] = [
     permalink: "https://www.instagram.com/reel/Dg59dSgzXu3/",
     publishedAt: "2026-12-14T08:12:14.000Z",
     excerpt: "I trust God, but apparently, I still want to be the supervisor.",
+    contentType: "video",
+  },
+  {
+    source: "authorInstagram", sourceId: "Dg1AG11SNtt",
+    permalink: "https://www.instagram.com/reel/Dg1AG11SNtt/",
+    publishedAt: "2026-12-12T00:21:01.000Z",
+    excerpt: "", // No public caption verified. The UI uses a neutral platform label.
+    contentType: "video",
+  },
+  {
+    source: "personalInstagram", sourceId: "Dgr2Sg2peCx",
+    permalink: "https://www.instagram.com/reel/Dgr2Sg2peCx/",
+    publishedAt: "2026-12-08T11:02:24.000Z",
+    excerpt: "A little wonder from my picture book, BIG DREAMS IN EVERY COLOR.",
     contentType: "video",
   },
   {
