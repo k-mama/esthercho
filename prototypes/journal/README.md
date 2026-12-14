@@ -27,7 +27,7 @@ Build a quiet editorial gateway to the author’s life and published books while
 
 ## Native Next.js implementation — 2026-12-14
 
-**In branch `feature/journal-prototype-20261214` only; main is untouched.**
+**Production release: 2026-12-14, merge commit `ac12cb983f7373b57130c1da99a393c74f379b99`.**
 
 - `src/components/journal-page.tsx` + `journal-page.module.css`: the real editorial page, author archives, book journeys, responsive layout.
 - `src/components/journal-channels.tsx`: functional accessible filters for the three verified sources, with an honest integration-pending state.
@@ -54,3 +54,21 @@ Static source consistency checks: all JOURNAL CSS classes referenced exist; all 
 - Author Instagram: https://www.instagram.com/unniestable/
 - Personal Instagram: https://www.instagram.com/esthercho0124/
 - YouTube: https://www.youtube.com/@SungYeonChoBooks
+
+## 2026-12-14 production verification
+
+- `https://esthercho.pages.dev/journal/` and all nine other language routes returned actual content after merge.
+- `https://esthercho.pages.dev/api/journal-youtube` returned live channel uploads with original timestamps via Cloudflare Pages Function. The YouTube RSS proxy uses an edge cache of 20 minutes; on failure the client falls back to verified static videos.
+- Two Instagram sources appear as **real, dated public Reel snapshots**, independently verified against original URLs on 2026-12-14. They do NOT auto-refresh without authorized Meta professional-account API credentials.
+- The page includes verified real source URLs, explicit date labels, and click-to-load source embeds.
+- The book links, original author archive photos and footer official profile links were present on the live website.
+- Cloudflare deployed the Next.js static routes and API Function successfully. This demonstrates the Cloudflare build path succeeded, **not** that GitHub Quality lint, audit and all CI checks passed.
+- The GitHub Actions Quality run `49269527139` failed *before its job started* due to the GitHub billing lock. CI remains unverified until the billing issue is resolved and the workflow reruns.
+- Production branch SHA at release: `ac12cb983f7373b57130c1da99a393c74f379b99`.
+
+## Remaining integration work
+
+1. The author/publisher must authorize Meta Instagram API access separately for `@unniestable` and `@esthercho0124` with eligible account types and corresponding read permissions; never store secrets in repository code.
+2. Once authenticated, implement a server-only importer with deletion handling, source verification, deduplication and refresh; replace dated Instagram snapshots with genuine auto-refresh.
+3. Re-run GitHub Quality and interactive responsive/browser checks after restoring GitHub Actions billing.
+4. Audit accessibility, source synchronization freshness and ISBN/ASIN references regularly.
