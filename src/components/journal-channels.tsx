@@ -126,10 +126,18 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
                 {posts.length ? posts.map((post) => {
                   const isYouTube = post.source === "youtube";
                   const embed = activeEmbed === post.source + post.sourceId;
-                  const description = post.excerpt.trim() || (isYouTube ? "YouTube video" : "Instagram Reel");
+                  const mediaType = post.contentType;
+                  const mediaLabel = isYouTube
+                    ? "YOUTUBE"
+                    : mediaType === "carousel" ? "INSTAGRAM CAROUSEL"
+                    : mediaType === "image" ? "INSTAGRAM PHOTO" : "INSTAGRAM REEL";
+                  const description = post.excerpt.trim() || mediaLabel;
+                  // Original permalink determines /p/ versus /reel/. /p/ supports
+                  // photographs and multi-image carousels through Instagram's embed.
+                  const instagramRoute = isYouTube ? "" : new URL(post.permalink).pathname.split("/")[1];
                   const embedUrl = isYouTube
                     ? "https://www.youtube-nocookie.com/embed/" + post.sourceId
-                    : "https://www.instagram.com/reel/" + encodeURIComponent(post.sourceId) + "/embed/";
+                    : "https://www.instagram.com/" + instagramRoute + "/" + encodeURIComponent(post.sourceId) + "/embed/";
                   return (
                     <article className={styles.postCard} key={post.source + post.sourceId}>
                       <div className={styles.postVisual}>
@@ -153,8 +161,8 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
                               backgroundImage: "linear-gradient(rgba(13,34,49,.15),rgba(13,34,49,.55)),url(https://i.ytimg.com/vi/" + post.sourceId + "/hqdefault.jpg)",
                             } : undefined}
                           >
-                            <span className={styles.postPlayGlyph} aria-hidden="true">▶</span>
-                            <span className={styles.postPlayText}>{isYouTube ? "YOUTUBE" : "INSTAGRAM REEL"}</span>
+                            <span className={styles.postPlayGlyph} aria-hidden="true">{mediaType === "video" ? "▶" : mediaType === "carousel" ? "▤" : "▧"}</span>
+                            <span className={styles.postPlayText}>{mediaLabel}</span>
                           </button>
                         )}
                       </div>
