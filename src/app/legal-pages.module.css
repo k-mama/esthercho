@@ -1,24 +1,29 @@
-/* Reading surface shared by privacy, terms and data-deletion pages.
-   The author site uses a navy page background, so legal text must sit on paper. */
+/* Esther Cho's dark navy reading pages.
+   Restore the site's original dark background while keeping legal text legible. */
 .page {
   width: calc(100% - 2 * clamp(12px, 2vw, 24px));
   max-width: 920px;
   margin: clamp(24px, 5vw, 72px) auto clamp(48px, 7vw, 96px);
   padding: clamp(24px, 6.5vw, 76px);
-  background: #fbf9f4;
-  color: #243547;
-  border: 1px solid #dcd7ca;
-  border-radius: 18px;
-  box-shadow: 0 18px 54px rgba(5, 17, 30, 0.12);
+  background: transparent;
+  color: #edf0f3;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
-.page :is(p, li, strong) {
-  color: #243547;
+.page :is(p, li) {
+  color: #edf0f3;
   font-family: var(--font-interface);
   font-size: clamp(0.94rem, 1.1vw, 1rem);
   line-height: 1.85;
+}
+
+.page strong {
+  color: #fffaf0;
+  font-weight: 700;
 }
 
 .page p {
@@ -27,7 +32,7 @@
 
 .page h1 {
   margin: 0 0 1.3rem;
-  color: #102c49;
+  color: #fffaf0;
   font-family: var(--font-editorial);
   font-size: clamp(2.25rem, 4.6vw, 3.25rem);
   font-weight: 400;
@@ -37,7 +42,7 @@
 
 .page h2 {
   margin: 2rem 0 0.6rem;
-  color: #173652;
+  color: #f3e5cd;
   font-family: var(--font-editorial);
   font-size: clamp(1.27rem, 2vw, 1.58rem);
   font-weight: 500;
@@ -54,31 +59,31 @@
 
 .page a,
 .page a:visited {
-  color: #175276;
+  color: #f6d495;
   text-decoration: underline;
-  text-decoration-color: #bd9d69;
+  text-decoration-color: #dfb86e;
   text-underline-offset: 3px;
 }
 
 .page a:hover {
-  color: #0f334f;
+  color: #fffaf0;
   text-decoration-color: currentColor;
 }
 
 .page a:focus-visible {
-  outline: 3px solid #aa7f3b;
+  outline: 3px solid #f6d495;
   outline-offset: 3px;
 }
 
 .page hr {
   margin: 2.75rem 0;
   border: 0;
-  border-top: 1px solid #d7d5cc;
+  border-top: 1px solid rgba(246, 234, 211, 0.45);
 }
 
 .page .eyebrow {
   margin-bottom: 1.15rem;
-  color: #7f6949;
+  color: #eacb92;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -87,15 +92,11 @@
 
 .page .meta {
   margin-bottom: 1.5rem;
-  color: #596a76;
+  color: #cbd6e2;
   font-size: 0.85rem;
 }
 
 @media (max-width: 520px) {
-  .page {
-    border-radius: 12px;
-    box-shadow: none;
-  }
   .page h1 {
     overflow-wrap: break-word;
   }
