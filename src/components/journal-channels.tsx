@@ -140,7 +140,7 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
                     : "https://www.instagram.com/" + instagramRoute + "/" + encodeURIComponent(post.sourceId) + "/embed/";
                   return (
                     <article className={styles.postCard} key={post.source + post.sourceId}>
-                      <div className={styles.postVisual}>
+                      <div className={embed && !isYouTube ? `${styles.postVisual} ${styles.postVisualExpanded}` : styles.postVisual}>
                         {embed ? (
                           <iframe
                             className={styles.postFrame}
