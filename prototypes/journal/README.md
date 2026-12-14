@@ -72,3 +72,14 @@ Static source consistency checks: all JOURNAL CSS classes referenced exist; all 
 2. Once authenticated, implement a server-only importer with deletion handling, source verification, deduplication and refresh; replace dated Instagram snapshots with genuine auto-refresh.
 3. Re-run GitHub Quality and interactive responsive/browser checks after restoring GitHub Actions billing.
 4. Audit accessibility, source synchronization freshness and ISBN/ASIN references regularly.
+
+## Display policy revision — 2026-12-14
+
+**Current editorial decision:** show the latest **three posts per source**, independently selected, rather than the latest nine posts pooled across platforms. Maximum visible posts: nine, grouped in three consecutive sections (author Instagram, personal Instagram, YouTube). No account filter buttons.
+
+- Each channel is sorted by its original post publication time; only its own three newest validated posts are displayed.
+- Busy YouTube uploads cannot displace either Instagram account's presence.
+- Empty/short account feeds show only actual verified posts; never fill empty slots with fabrications.
+- The two Instagram sections use three independently verified public Reel snapshots as of 2026-12-14. They do NOT yet represent ongoing automatic synchronization of all Instagram post formats. One author Reel contains no public caption; its neutral UI label is not represented as an author quote.
+- YouTube uses its live official RSS feed endpoint when available, and its three verified snapshot posts otherwise.
+- Layout and filtering rules were checked at source level for all ten existing locale routes. The live production route should be smoke-tested again after deployment.
