@@ -241,3 +241,17 @@ export const journalCopy: Record<SiteLocale, JournalCopy> = {
     closing: "書有自己的位置，圍繞書頁的每一天也值得被記錄。", aboutAuthor: "認識 Esther",
   },
 };
+
+/** Short media-type labels for accessible Instagram/YouTube post previews. */
+export const journalMediaLabels: Record<SiteLocale, { youtube: string; video: string; image: string; carousel: string }> = {
+  en: { youtube: "YouTube video", video: "Instagram Reel", image: "Instagram photo", carousel: "Instagram carousel" },
+  ko: { youtube: "유튜브 영상", video: "인스타그램 릴스", image: "인스타그램 사진", carousel: "인스타그램 카드뉴스" },
+  de: { youtube: "YouTube-Video", video: "Instagram-Reel", image: "Instagram-Foto", carousel: "Instagram-Bilderkarussell" },
+  es: { youtube: "Vídeo de YouTube", video: "Reel de Instagram", image: "Foto de Instagram", carousel: "Carrusel de Instagram" },
+  fr: { youtube: "Vidéo YouTube", video: "Reel Instagram", image: "Photo Instagram", carousel: "Carrousel Instagram" },
+  it: { youtube: "Video YouTube", video: "Reel Instagram", image: "Foto Instagram", carousel: "Carosello Instagram" },
+  ja: { youtube: "YouTube動画", video: "Instagramリール", image: "Instagram写真", carousel: "Instagramカルーセル" },
+  "pt-br": { youtube: "Vídeo do YouTube", video: "Reel do Instagram", image: "Foto do Instagram", carousel: "Carrossel do Instagram" },
+  "zh-cn": { youtube: "YouTube 视频", video: "Instagram Reels", image: "Instagram 照片", carousel: "Instagram 轮播图" },
+  "zh-tw": { youtube: "YouTube 影片", video: "Instagram Reels", image: "Instagram 照片", carousel: "Instagram 輪播貼文" },
+};
