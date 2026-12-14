@@ -94,17 +94,29 @@ export const journalPosts: readonly JournalPost[] = [
   },
 ];
 
+/**
+ * Verify both the account platform and the original source identifier.
+ * Instagram carousels and photo posts use /p/; Reels typically use /reel/.
+ * Never synthesize a Reel route for a photo or multi-image post.
+ */
 export function verifiedJournalPostUrl(post: JournalPost): boolean {
   try {
     const url = new URL(post.permalink);
     if (url.protocol !== "https:" || url.username || url.password) return false;
     const host = url.hostname.toLowerCase();
     if (post.source === "youtube") {
-      return (host === "www.youtube.com" || host === "youtube.com") &&
-        (url.pathname === "/watch" || url.pathname.startsWith("/shorts/"));
+      if (post.contentType !== "video" || !/^[a-zA-Z0-9_-]{11}$/.test(post.sourceId)) return false;
+      if (host !== "www.youtube.com" && host !== "youtube.com") return false;
+      return url.pathname === "/watch"
+        ? url.searchParams.get("v") === post.sourceId
+        : url.pathname === "/shorts/" + post.sourceId || url.pathname === "/shorts/" + post.sourceId + "/";
     }
-    return (host === "www.instagram.com" || host === "instagram.com") &&
-      (/^\/(p|reel|tv)\/[^/]+/.test(url.pathname));
+    if (host !== "www.instagram.com" && host !== "instagram.com") return false;
+    if (!/^[a-zA-Z0-9_-]{5,40}$/.test(post.sourceId)) return false;
+    const path = url.pathname.split("/").filter(Boolean);
+    if (path.length !== 2 || path[1] !== post.sourceId) return false;
+    if (!["p", "reel", "tv"].includes(path[0])) return false;
+    return post.contentType === "video" || path[0] === "p";
   } catch {
     return false;
   }
