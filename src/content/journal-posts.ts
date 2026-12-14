@@ -1,9 +1,9 @@
 /**
  * Stable, text-first contract for authorized public social posts.
  *
- * Content is intentionally empty until the Instagram and YouTube importers
- * are connected and source-verified. NEVER invent posts, publish timestamps,
- * captions, or author quotes to fill the JOURNAL.
+ * Static Instagram entries are verified, dated source snapshots. The YouTube
+ * entries are a fallback for the public RSS feed. NEVER invent posts, dates,
+ * captions, or author quotations to fill the JOURNAL.
  *
  * A future importer should write validated, deduplicated public records here
  * (or to a build-time JSON file) before the static Next.js export.
@@ -37,6 +37,14 @@ export const journalPosts: readonly JournalPost[] = [
     contentType: "video",
   },
   {
+    source: "authorInstagram", sourceId: "Dg1AG11SNtt",
+    permalink: "https://www.instagram.com/reel/Dg1AG11SNtt/",
+    publishedAt: "2026-12-12T00:21:01.000Z",
+    // This public Reel has no readable caption. An empty excerpt is intentional.
+    excerpt: "",
+    contentType: "video",
+  },
+  {
     source: "personalInstagram", sourceId: "Dg59dSgzXu3",
     permalink: "https://www.instagram.com/reel/Dg59dSgzXu3/",
     publishedAt: "2026-12-14T08:12:14.000Z",
@@ -61,6 +69,13 @@ export const journalPosts: readonly JournalPost[] = [
     source: "authorInstagram", sourceId: "Dgr1n9fSQiZ",
     permalink: "https://www.instagram.com/reel/Dgr1n9fSQiZ/",
     publishedAt: "2026-12-08T10:56:12.000Z",
+    excerpt: "A little wonder from my picture book, BIG DREAMS IN EVERY COLOR.",
+    contentType: "video",
+  },
+  {
+    source: "personalInstagram", sourceId: "Dgr2Sg2peCx",
+    permalink: "https://www.instagram.com/reel/Dgr2Sg2peCx/",
+    publishedAt: "2026-12-08T11:02:24.000Z",
     excerpt: "A little wonder from my picture book, BIG DREAMS IN EVERY COLOR.",
     contentType: "video",
   },
