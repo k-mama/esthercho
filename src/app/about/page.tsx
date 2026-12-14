@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { authorChannels } from "@/config/author-channels";
 import Image from "next/image";
 import { PageCover } from "@/components/page-cover";
 import { authorProfile } from "@/content/author-profile";
@@ -56,7 +57,7 @@ export default function AboutPage() {
 
             <a
               className="esther-author-link"
-              href="https://www.amazon.com/author/sungyeoncho"
+              href={authorChannels.amazonAuthor}
               target="_blank"
               rel="noopener noreferrer"
             >
