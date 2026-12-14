@@ -32,6 +32,7 @@ Build a quiet editorial gateway to the author’s life and published books while
 - `src/components/journal-page.tsx` + `journal-page.module.css`: the real editorial page, author archives, book journeys, responsive layout.
 - `src/components/journal-channels.tsx`: functional accessible filters for the three verified sources, with an honest integration-pending state.
 - `src/content/journal.ts`: editorial/SEO copy and navigation label for all 10 supported locales.
+- `src/content/journal-posts.ts`: typed, intentionally empty post data contract with platform-specific HTTPS URL validation; actual integration has not started.
 - `src/app/journal/page.tsx` and `src/app/ko/journal/page.tsx`: English and Korean canonical pages.
 - `src/app/[lang]/[section]/page.tsx`: 8 additional static translated routes.
 - `src/components/site-header.tsx` and `src/config/navigation.ts`: the JOURNAL link is positioned between BOOKS and STUDIO.
