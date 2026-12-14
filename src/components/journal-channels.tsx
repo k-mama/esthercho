@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { authorChannels } from "@/config/author-channels";
 import { htmlLanguage, type SiteLocale } from "@/config/languages";
-import { journalCopy } from "@/content/journal";
+import { journalCopy, journalMediaLabels } from "@/content/journal";
 import {
   journalPosts,
   verifiedJournalPostUrl,
@@ -53,6 +53,7 @@ function formatDate(isoDate: string, locale: SiteLocale) {
 
 export function JournalChannels({ locale }: { locale: SiteLocale }) {
   const c = journalCopy[locale];
+  const mediaLabels = journalMediaLabels[locale];
   const [youtubeLive, setYoutubeLive] = useState<JournalPost[]>([]);
   const [activeEmbed, setActiveEmbed] = useState<string | null>(null);
 
@@ -127,10 +128,7 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
                   const isYouTube = post.source === "youtube";
                   const embed = activeEmbed === post.source + post.sourceId;
                   const mediaType = post.contentType;
-                  const mediaLabel = isYouTube
-                    ? "YOUTUBE"
-                    : mediaType === "carousel" ? "INSTAGRAM CAROUSEL"
-                    : mediaType === "image" ? "INSTAGRAM PHOTO" : "INSTAGRAM REEL";
+                  const mediaLabel = isYouTube ? mediaLabels.youtube : mediaLabels[mediaType];
                   const description = post.excerpt.trim() || mediaLabel;
                   // Original permalink determines /p/ versus /reel/. /p/ supports
                   // photographs and multi-image carousels through Instagram's embed.
