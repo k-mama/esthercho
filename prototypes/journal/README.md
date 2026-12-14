@@ -88,3 +88,7 @@ Static source consistency checks: all JOURNAL CSS classes referenced exist; all 
 - Public Instagram picture-post embedding URL format `https://www.instagram.com/p/{shortcode}/embed/` was verified against an actual `@esthercho0124` photo publication (ID `DgYkxH5EwUI`, published 2026-11-30). This older photo is not added to the latest-three display because later verified Reels exist.
 - Carousel/photo entries can enter the independent top-three selection when authenticated metadata is available and they are newer than other post types. On-demand official Instagram embeds are used as a fallback until authorized slide media is available for native in-page rendering.
 - Do not claim that Instagram feeds are live until authenticated official media retrieval is active. Do not suggest that displaying only verified Reels means the channel contains only Reels.
+
+## Media types — 2026-12-14
+
+Instagram is **not Reels-only**. Both Instagram account sections include `image`, `carousel` and `video` records in the same newest-three ranking, with their original publication timestamps. Verified post `https://www.instagram.com/p/Dgv01ibknEe/` (published 2026-12-10) is included in the author Instagram latest three as a carousel, replacing an older Reel. The UI loads official Instagram `/p/{shortcode}/embed/` embeds for photos/carousels and `/reel/{shortcode}/embed/` for Reels after user interaction, with a taller viewport for multi-slide controls. Do not call the Instagram feed live-updating until authorized API access is working. The YouTube group remains video-only.
