@@ -1,7 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { localeFromPath, localeInterface } from "@/config/languages";
+import { localeFromPath, localeInterface, localizedHref } from "@/config/languages";
+import { legalNav } from "@/content/legal-nav";
 import { authorChannels } from "@/config/author-channels";
 
 export function SiteFooter() {
@@ -60,11 +61,11 @@ export function SiteFooter() {
             emmaestro123@gmail.com
           </a>
           <span aria-hidden="true"> · </span>
-          <a href="/privacy/">Privacy</a>
+          <a href={localizedHref(locale, "/privacy")}>{legalNav[locale].privacy}</a>
           <span aria-hidden="true"> · </span>
-          <a href="/terms/">Terms</a>
+          <a href={localizedHref(locale, "/terms")}>{legalNav[locale].terms}</a>
           <span aria-hidden="true"> · </span>
-          <a href="/data-deletion/">Data deletion</a>
+          <a href={localizedHref(locale, "/data-deletion")}>{legalNav[locale]["data-deletion"]}</a>
         </p>
       </div>
     </footer>
