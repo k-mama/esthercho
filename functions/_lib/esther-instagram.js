@@ -16,7 +16,7 @@ export function isReady(env) {
   return Boolean(
     env?.ESTHER_IG_ENABLED === "true" &&
     typeof env?.ESTHER_IG_APP_SECRET === "string" &&
-    env.ESTHER_IG_APP_SECRET.length >= 12 &&
+    env.ESTHER_IG_APP_SECRET.trim().length > 0 &&
     typeof env?.ESTHER_IG_PRIVATE?.put === "function"
   );
 }
