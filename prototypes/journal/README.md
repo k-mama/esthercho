@@ -88,3 +88,11 @@ Static source consistency checks: all JOURNAL CSS classes referenced exist; all 
 - Public Instagram picture-post embedding URL format `https://www.instagram.com/p/{shortcode}/embed/` was verified against an actual `@esthercho0124` photo publication (ID `DgYkxH5EwUI`, published 2026-11-30). This older photo is not added to the latest-three display because later verified Reels exist.
 - Carousel/photo entries can enter the independent top-three selection when authenticated metadata is available and they are newer than other post types. On-demand official Instagram embeds are used as a fallback until authorized slide media is available for native in-page rendering.
 - Do not claim that Instagram feeds are live until authenticated official media retrieval is active. Do not suggest that displaying only verified Reels means the channel contains only Reels.
+
+### Meta legal pages — publication checkpoint (2026-12-14)
+
+- The public /privacy/, /terms/, and /data-deletion/ routes were added to main and linked in the footer (PR #6, merge 92d5f16).
+- All three currently contain authoritative English text and a Korean summary, **not** full translations of the ten site locales.
+- Next deliverable: native, accurate translations for en, ko, de, es, fr, it, ja, pt-br, zh-cn, zh-tw, including locale-specific links and metadata. Do not imply those translations already exist.
+- A Cloudflare deployment can report Success while the production alias serves an older main commit. Check all three public URLs for actual HTTP 200 and translated content. No blank legal links or false go-live claims.
+- Author site has no visitor signup or direct shop checkout today; Meta OAuth still processes authorized author-account connection metadata, so the narrowly scoped privacy and deletion notices must be truthful and accessible.
