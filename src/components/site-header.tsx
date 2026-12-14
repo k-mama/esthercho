@@ -140,7 +140,7 @@ export function SiteHeader() {
 
         <nav
           className="site-header-nav-desktop"
-          aria-label={localeCopy.primary.join(", ")}
+          aria-label={navItems.map((item) => item.title).join(", ")}
         >
           <ul>
             {navItems.map((item) => {
