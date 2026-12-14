@@ -3,34 +3,27 @@
 import { useEffect, useMemo, useState } from "react";
 import { authorChannels } from "@/config/author-channels";
 import { htmlLanguage, type SiteLocale } from "@/config/languages";
-import { journalCopy } from "@/content/journal";
-import { journalPosts, verifiedJournalPostUrl, type JournalPost, type JournalSource } from "@/content/journal-posts";
+import { journalCopy, journalMediaLabels } from "@/content/journal";
+import {
+  journalPosts,
+  verifiedJournalPostUrl,
+  type JournalPost,
+  type JournalSource,
+} from "@/content/journal-posts";
 import styles from "./journal-page.module.css";
 
-type ChannelKey = "all" | JournalSource;
+const POSTS_PER_CHANNEL = 3;
 
-const accounts = [
-  {
-    id: "authorInstagram" as const,
-    platform: "Instagram",
-    handle: authorChannels.instagramHandle,
-    href: authorChannels.instagram,
-  },
-  {
-    id: "personalInstagram" as const,
-    platform: "Instagram",
-    handle: authorChannels.personalInstagramHandle,
-    href: authorChannels.personalInstagram,
-  },
-  {
-    id: "youtube" as const,
-    platform: "YouTube",
-    handle: authorChannels.youtubeHandle,
-    href: authorChannels.youtube,
-  },
+const accounts: ReadonlyArray<{
+  id: JournalSource;
+  platform: "Instagram" | "YouTube";
+  handle: string;
+  href: string;
+}> = [
+  { id: "authorInstagram", platform: "Instagram", handle: authorChannels.instagramHandle, href: authorChannels.instagram },
+  { id: "personalInstagram", platform: "Instagram", handle: authorChannels.personalInstagramHandle, href: authorChannels.personalInstagram },
+  { id: "youtube", platform: "YouTube", handle: authorChannels.youtubeHandle, href: authorChannels.youtube },
 ];
-
-const MAX_VISIBLE = 9;
 
 function verifiedYouTubePosts(raw: unknown): JournalPost[] {
   if (!raw || typeof raw !== "object" || !("posts" in raw) || !Array.isArray(raw.posts)) return [];
@@ -43,28 +36,26 @@ function verifiedYouTubePosts(raw: unknown): JournalPost[] {
       if (typeof post.publishedAt !== "string" || Number.isNaN(Date.parse(post.publishedAt))) return false;
       if (typeof post.permalink !== "string" || !verifiedJournalPostUrl(post)) return false;
       try {
-        const url = new URL(post.permalink);
-        return url.searchParams.get("v") === post.sourceId;
-      } catch { return false; }
+        return new URL(post.permalink).searchParams.get("v") === post.sourceId;
+      } catch {
+        return false;
+      }
     })
-    .slice(0, 8);
+    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
+    .slice(0, POSTS_PER_CHANNEL);
 }
 
 function formatDate(isoDate: string, locale: SiteLocale) {
-  return new Intl.DateTimeFormat(htmlLanguage(locale), { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(isoDate));
+  return new Intl.DateTimeFormat(htmlLanguage(locale), {
+    year: "numeric", month: "short", day: "numeric", timeZone: "UTC",
+  }).format(new Date(isoDate));
 }
 
 export function JournalChannels({ locale }: { locale: SiteLocale }) {
   const c = journalCopy[locale];
-  const [filter, setFilter] = useState<ChannelKey>("all");
+  const mediaLabels = journalMediaLabels[locale];
   const [youtubeLive, setYoutubeLive] = useState<JournalPost[]>([]);
   const [activeEmbed, setActiveEmbed] = useState<string | null>(null);
-  const filters: Array<{ id: ChannelKey; label: string }> = [
-    { id: "all", label: c.all },
-    { id: "authorInstagram", label: c.authorInstagram },
-    { id: "personalInstagram", label: c.personalInstagram },
-    { id: "youtube", label: c.youtube },
-  ];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -75,31 +66,38 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
         if (mounted) setYoutubeLive(verifiedYouTubePosts(data));
       })
       .catch(() => {
-        // Keep the source-verified static snapshot when the RSS endpoint fails.
+        // Retain verified static YouTube posts when the live channel feed fails.
       });
     return () => { mounted = false; controller.abort(); };
   }, []);
 
-  const posts = useMemo(() => {
+  // Each account has its own latest-three window. One busy channel can never
+  // displace another channel's posts from the JOURNAL.
+  const postsByChannel = useMemo(() => {
     const published = [
-      ...journalPosts.filter((p) => p.source !== "youtube"),
-      ...(youtubeLive.length ? youtubeLive : journalPosts.filter((p) => p.source === "youtube")),
-    ].filter(verifiedJournalPostUrl);
-    const ids = new Set<string>();
-    return published
-      .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt))
-      .filter((p) => {
-        const id = p.source + ":" + p.sourceId;
-        if (ids.has(id)) return false;
-        ids.add(id);
-        return true;
-      })
-      .slice(0, MAX_VISIBLE);
+      ...journalPosts.filter((post) => post.source !== "youtube"),
+      ...(youtubeLive.length ? youtubeLive : journalPosts.filter((post) => post.source === "youtube")),
+    ].filter(verifiedJournalPostUrl).sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+
+    const result: Record<JournalSource, JournalPost[]> = {
+      authorInstagram: [],
+      personalInstagram: [],
+      youtube: [],
+    };
+    const seen = new Set<string>();
+
+    for (const post of published) {
+      const key = post.source + ":" + post.sourceId;
+      if (seen.has(key) || result[post.source].length >= POSTS_PER_CHANNEL) continue;
+      seen.add(key);
+      result[post.source].push(post);
+    }
+    return result;
   }, [youtubeLive]);
 
-  const visible = filter === "all" ? posts : posts.filter((post) => post.source === filter);
   const labelFor = (source: JournalSource) =>
-    source === "authorInstagram" ? c.authorInstagram : source === "personalInstagram" ? c.personalInstagram : c.youtube;
+    source === "authorInstagram" ? c.authorInstagram :
+    source === "personalInstagram" ? c.personalInstagram : c.youtube;
 
   return (
     <section id="latest" className={styles.channels} aria-labelledby="journal-channels-heading">
@@ -112,75 +110,78 @@ export function JournalChannels({ locale }: { locale: SiteLocale }) {
           <p className={styles.sectionLead}>{c.channelsIntro}</p>
         </div>
 
-        <div className={styles.filters} role="group" aria-label={c.channelsTitle}>
-          {filters.map((item) => (
-            <button
-              type="button"
-              key={item.id}
-              onClick={() => { setFilter(item.id); setActiveEmbed(null); }}
-              aria-pressed={filter === item.id}
-              className={styles.filter}
-            >{item.label}</button>
-          ))}
-        </div>
+        {accounts.map((account) => {
+          const posts = postsByChannel[account.id];
+          return (
+            <section className={styles.channelGroup} key={account.id} aria-labelledby={"journal-source-" + account.id}>
+              <div className={styles.channelGroupHeader}>
+                <div>
+                  <p className={styles.channelPlatform}>{account.platform}</p>
+                  <h3 id={"journal-source-" + account.id}>{labelFor(account.id)}</h3>
+                </div>
+                <a className={styles.channelGroupLink} href={account.href} target="_blank" rel="noopener noreferrer">
+                  {account.handle} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+              <div className={styles.feedGrid} aria-live={account.id === "youtube" ? "polite" : "off"}>
+                {posts.length ? posts.map((post) => {
+                  const isYouTube = post.source === "youtube";
+                  const embed = activeEmbed === post.source + post.sourceId;
+                  const mediaType = post.contentType;
+                  const mediaLabel = isYouTube ? mediaLabels.youtube : mediaLabels[mediaType];
+                  const description = post.excerpt.trim() || mediaLabel;
+                  // Original permalink determines /p/ versus /reel/. /p/ supports
+                  // photographs and multi-image carousels through Instagram's embed.
+                  const instagramRoute = isYouTube ? "" : new URL(post.permalink).pathname.split("/")[1];
+                  const embedUrl = isYouTube
+                    ? "https://www.youtube-nocookie.com/embed/" + post.sourceId
+                    : "https://www.instagram.com/" + instagramRoute + "/" + encodeURIComponent(post.sourceId) + "/embed/";
+                  return (
+                    <article className={styles.postCard} key={post.source + post.sourceId}>
+                      <div className={embed && !isYouTube ? `${styles.postVisual} ${styles.postVisualExpanded}` : styles.postVisual}>
+                        {embed ? (
+                          <iframe
+                            className={styles.postFrame}
+                            src={embedUrl}
+                            title={description + " — " + account.handle}
+                            loading="lazy"
+                            allow="encrypted-media; picture-in-picture; web-share; fullscreen"
+                            referrerPolicy="strict-origin-when-cross-origin"
+                            allowFullScreen
+                          />
+                        ) : (
+                          <button
+                            type="button"
+                            className={styles.postPlayer}
+                            onClick={() => setActiveEmbed(post.source + post.sourceId)}
+                            aria-label={description + " — " + account.handle}
+                            style={isYouTube ? {
+                              backgroundImage: "linear-gradient(rgba(13,34,49,.15),rgba(13,34,49,.55)),url(https://i.ytimg.com/vi/" + post.sourceId + "/hqdefault.jpg)",
+                            } : undefined}
+                          >
+                            <span className={styles.postPlayGlyph} aria-hidden="true">{mediaType === "video" ? "▶" : mediaType === "carousel" ? "▤" : "▧"}</span>
+                            <span className={styles.postPlayText}>{mediaLabel}</span>
+                          </button>
+                        )}
+                      </div>
+                      <div className={styles.postBody}>
+                        <time className={styles.postDate} dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
+                        <h4>{description}</h4>
+                        <a className={styles.accountLink} href={post.permalink} target="_blank" rel="noopener noreferrer">
+                          {c.openProfile} <span aria-hidden="true">↗</span>
+                        </a>
+                      </div>
+                    </article>
+                  );
+                }) : (
+                  <p className={styles.emptyChannel}>{c.pending}</p>
+                )}
+              </div>
+            </section>
+          );
+        })}
 
-        <div className={styles.feedGrid} aria-live="polite" aria-atomic="false">
-          {visible.map((post) => {
-            const isYouTube = post.source === "youtube";
-            const embed = activeEmbed === post.source + post.sourceId;
-            const url = isYouTube
-              ? "https://www.youtube-nocookie.com/embed/" + post.sourceId
-              : "https://www.instagram.com/reel/" + encodeURIComponent(post.sourceId) + "/embed/";
-            const handle = accounts.find((a) => a.id === post.source)?.handle ?? "";
-            return (
-              <article className={styles.postCard} key={post.source + post.sourceId}>
-                <div className={styles.postVisual}>
-                  {embed ? (
-                    <iframe
-                      className={styles.postFrame}
-                      src={url}
-                      title={post.excerpt + " — " + handle}
-                      loading="lazy"
-                      allow="encrypted-media; picture-in-picture; web-share; fullscreen"
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      allowFullScreen
-                    />
-                  ) : (
-                    <button
-                      type="button"
-                      className={styles.postPlayer}
-                      onClick={() => setActiveEmbed(post.source + post.sourceId)}
-                      aria-label={c.openProfile + " — " + post.excerpt}
-                      style={isYouTube ? { backgroundImage: "linear-gradient(rgba(13,34,49,.15),rgba(13,34,49,.55)),url(https://i.ytimg.com/vi/" + post.sourceId + "/hqdefault.jpg)" } : undefined}
-                    >
-                      <span className={styles.postPlayGlyph} aria-hidden="true">▶</span>
-                      <span className={styles.postPlayText}>{isYouTube ? "YOUTUBE" : "INSTAGRAM REEL"}</span>
-                    </button>
-                  )}
-                </div>
-                <div className={styles.postBody}>
-                  <p className={styles.accountKind}>{labelFor(post.source)} · {handle}</p>
-                  <time className={styles.postDate} dateTime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
-                  <h3>{post.excerpt}</h3>
-                  <a className={styles.accountLink} href={post.permalink} target="_blank" rel="noopener noreferrer">
-                    {c.openProfile} <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
         <p className={styles.feedNotice}><span aria-hidden="true" className={styles.noticeDot}/>{c.pendingNote}</p>
-
-        <nav className={styles.channelLinks} aria-label={c.channelsLabel}>
-          {accounts.map((account) => (
-            <a key={account.id} href={account.href} target="_blank" rel="noopener noreferrer">
-              <span>{account.platform}</span>
-              <strong>{account.handle}</strong>
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </nav>
       </div>
     </section>
   );

@@ -194,111 +194,10 @@
   font-size: 1.14rem;
   line-height: 1.65;
 }
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 1.85rem;
-}
-.filter {
-  min-height: 44px;
-  padding: 0.7rem 1.1rem;
-  border: 1px solid #bac9cf;
-  border-radius: 2px;
-  background: transparent;
-  color: #4f697b;
-  cursor: pointer;
-  font-family: var(--font-interface);
-  font-size: 0.74rem;
-  line-height: 1.3;
-  transition: background-color 160ms ease, color 160ms ease;
-}
-.filter:hover { background: rgba(255,255,255,.65); }
-.filter[aria-pressed="true"] {
-  border-color: var(--journal-navy);
-  background: var(--journal-navy);
-  color: white;
-}
 .feedGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
-}
-.account {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: #fafaf7;
-  border: 1px solid #d9e1df;
-}
-.accountArtwork {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 210px;
-  overflow: hidden;
-  background: linear-gradient(142deg, #d6e3e7, #e5e5df);
-}
-.account:nth-child(2) .accountArtwork { background: linear-gradient(142deg, #e9e3d9, #d4dedf); }
-.account:nth-child(3) .accountArtwork { background: linear-gradient(142deg, #cbdbe2, #e3e7e4); }
-.accountArtwork::before,
-.accountArtwork::after {
-  position: absolute;
-  width: 280px;
-  height: 280px;
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-.accountArtwork::before { top: -185px; right: -95px; }
-.accountArtwork::after { bottom: -225px; left: -80px; }
-.accountArtworkPlatform {
-  position: absolute;
-  top: 1.1rem;
-  left: 1.2rem;
-  color: #4b6778;
-  font-size: 0.61rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  overflow-wrap: anywhere;
-}
-.accountArtworkSymbol {
-  color: rgba(43, 83, 109, 0.2);
-  font-family: var(--font-editorial);
-  font-size: clamp(3rem, 6vw, 5.4rem);
-  font-style: italic;
-}
-.accountBody {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.7rem;
-  padding: clamp(1.3rem, 2.5vw, 2rem);
-}
-.accountKind {
-  margin: 0;
-  color: #698596;
-  font-size: 0.61rem;
-  font-weight: 750;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.accountBody h3 {
-  margin: 0;
-  color: var(--journal-navy);
-  font-family: var(--font-editorial);
-  font-size: clamp(1.35rem, 2vw, 1.85rem);
-  font-weight: 400;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-.accountBody > p:not(.accountKind) {
-  margin: 0;
-  color: #6b7981;
-  font-size: 0.79rem;
-  line-height: 1.7;
 }
 .accountLink {
   align-self: flex-start;
@@ -473,7 +372,6 @@
   .heroCopy h1 { font-size: clamp(3rem, 6.5vw, 5rem); }
   .sectionLead { max-width: 17rem; }
   .feedGrid { gap: 0.8rem; }
-  .accountArtwork { min-height: 170px; }
 }
 @media (max-width: 760px) {
   .heroInner { display: flex; flex-direction: column; gap: 0; }
@@ -485,10 +383,6 @@
   .sectionHeading { flex-direction: column; align-items: flex-start; gap: 1.2rem; }
   .sectionLead { max-width: 37rem; }
   .feedGrid { grid-template-columns: 1fr; }
-  .account { display: grid; grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr); }
-  .accountArtwork { min-height: 220px; }
-  .accountArtworkSymbol { font-size: 3.8rem; }
-  .accountBody { padding: 1.3rem; }
   .storiesGrid { grid-template-columns: 1fr; gap: 3rem; }
   .story:nth-child(2) { margin-top: 0; }
   .storyPhoto { height: min(82vw, 440px); }
@@ -497,9 +391,6 @@
 @media (max-width: 420px) {
   .heroImage { min-height: 330px; }
   .heroCopy h1 { font-size: clamp(3.1rem, 13vw, 4.5rem); }
-  .account { grid-template-columns: 1fr; }
-  .accountArtwork { min-height: 145px; }
-  .accountBody { min-height: 185px; }
   .bookRow { grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 0.75rem; }
   .bookInitial { width: 2.8rem; height: 3.6rem; }
 }
@@ -556,9 +447,10 @@
   font-size: 1.25rem;
 }
 .postPlayText { font-size: .68rem; letter-spacing: .15em; font-weight: 700; }
+.postVisualExpanded { height: clamp(460px, 42vw, 560px); }
 .postFrame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
 .postBody { flex: 1; display: flex; flex-direction: column; gap: .68rem; padding: clamp(1.3rem, 2.5vw, 1.9rem); }
-.postBody h3 {
+.postBody h4 {
   max-width: 37ch;
   margin: 0;
   color: var(--journal-navy);
@@ -570,26 +462,70 @@
 }
 .postDate { color: #647681; font-size: .7rem; line-height: 1.5; }
 .postBody .accountLink { display: inline-flex; gap: .45rem; margin-top: auto; }
-.channelLinks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin-top: 2.7rem;
-  padding-top: 1.4rem;
-  border-top: 1px solid rgba(71,102,119,.25);
-}
-.channelLinks a {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  color: #29495e;
-  font-size: .7rem;
-  text-decoration: none;
-  line-height: 1.65;
-}
-.channelLinks a span:first-child { color: #677c88; }
-.channelLinks a strong { font-weight: 600; }
-.channelLinks a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .postVisual { height: 240px; }
+  .postVisualExpanded { height: min(145vw, 590px); min-height: 465px; }
+}
+
+/* JOURNAL layout: one independent latest-three row per verified source. */
+.channelGroup {
+  border-top: 1px solid rgba(64, 96, 112, 0.23);
+  padding-top: clamp(2rem, 4vw, 3.1rem);
+  margin-top: clamp(2.1rem, 4vw, 3.25rem);
+}
+.channelGroup:first-of-type {
+  margin-top: 0;
+}
+.channelGroupHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.6rem;
+  margin-bottom: clamp(1.35rem, 2.8vw, 2rem);
+}
+.channelGroupHeader h3 {
+  margin: 0.36rem 0 0;
+  color: var(--journal-navy);
+  font-family: var(--font-editorial);
+  font-size: clamp(1.8rem, 3.1vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.14;
+}
+.channelPlatform {
+  margin: 0;
+  color: #65818f;
+  font-family: var(--font-interface);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.channelGroupLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.45rem 0 0.35rem;
+  border-bottom: 1px solid #9fb1b9;
+  color: #27465a;
+  font-family: var(--font-interface);
+  font-size: 0.79rem;
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.channelGroupLink:hover { border-color: currentColor; }
+.emptyChannel {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 2rem 0;
+  color: #687b85;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .channelGroupHeader { align-items: flex-start; }
+  .channelGroupHeader h3 { font-size: clamp(1.7rem, 7vw, 2.5rem); }
+  .channelGroupLink { font-size: 0.76rem; }
 }

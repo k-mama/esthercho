@@ -72,3 +72,19 @@ Static source consistency checks: all JOURNAL CSS classes referenced exist; all 
 2. Once authenticated, implement a server-only importer with deletion handling, source verification, deduplication and refresh; replace dated Instagram snapshots with genuine auto-refresh.
 3. Re-run GitHub Quality and interactive responsive/browser checks after restoring GitHub Actions billing.
 4. Audit accessibility, source synchronization freshness and ISBN/ASIN references regularly.
+
+## Display policy revision — 2026-12-14
+
+**Current editorial decision:** show the latest **three posts per source**, independently selected, rather than the latest nine posts pooled across platforms. Maximum visible posts: nine, grouped in three consecutive sections (author Instagram, personal Instagram, YouTube). No account filter buttons.
+
+- Each channel is sorted by its original post publication time; only its own three newest validated posts are displayed.
+- Busy YouTube uploads cannot displace either Instagram account's presence.
+- Empty/short account feeds show only actual verified posts; never fill empty slots with fabrications.
+- The two Instagram sections currently use three independently verified public Reel snapshots as of 2026-12-14, because those are the latest source-verified records available. **The display now supports photos and multi-image/carousel posts as well as Reels**, choosing the verified original `/p/`, `/reel/`, or `/tv/` Instagram embed route; it does not force every Instagram post into a Reel URL. Photo and carousel entries must first be collected and correctly typed from an authorized source. They do NOT yet represent ongoing automatic synchronization of all Instagram post formats. One author Reel contains no public caption; its neutral UI label is not represented as an author quote.
+- YouTube uses its live official RSS feed endpoint when available, and its three verified snapshot posts otherwise.
+- Layout and filtering rules were checked at source level for all ten existing locale routes. The live production route should be smoke-tested again after deployment.
+
+### Photo / carousel support verified
+- Public Instagram picture-post embedding URL format `https://www.instagram.com/p/{shortcode}/embed/` was verified against an actual `@esthercho0124` photo publication (ID `DgYkxH5EwUI`, published 2026-11-30). This older photo is not added to the latest-three display because later verified Reels exist.
+- Carousel/photo entries can enter the independent top-three selection when authenticated metadata is available and they are newer than other post types. On-demand official Instagram embeds are used as a fallback until authorized slide media is available for native in-page rendering.
+- Do not claim that Instagram feeds are live until authenticated official media retrieval is active. Do not suggest that displaying only verified Reels means the channel contains only Reels.
