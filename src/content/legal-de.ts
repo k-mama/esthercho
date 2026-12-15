@@ -7,7 +7,7 @@ export const legalDe: LegalCopy = {
     title: "Datenschutzerklärung",
     description: "Informationen zur Verarbeitung von Daten auf der Website von Esther Cho und bei der Instagram-Verknüpfung.",
     effective: "Gültig ab dem 14. Dezember 2026",
-    updated: "Zuletzt aktualisiert am 14. Dezember 2026",
+    updated: "Zuletzt aktualisiert am 15. Dezember 2026",
     intro: ["Esther Cho Journal ist ein Bereich der offiziellen Website der Autorin Esther Cho. Emma Kwon betreut ihn im Auftrag der Autorin. Die Website zeigt öffentlich zugängliche Texte, Bücher und Beiträge aus sozialen Netzwerken. Diese Erklärung erläutert, wie die Website und die optionale Verknüpfung mit einem Instagram-Konto Informationen verarbeiten."],
     sections: [
       { heading: "1. Welche Informationen verarbeitet werden", paragraphs: [
