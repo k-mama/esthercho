@@ -7,7 +7,7 @@ export const legalFr: LegalCopy = {
     title: "Politique de confidentialité",
     description: "Comment le site d’Esther Cho et la connexion Instagram traitent les informations.",
     effective: "En vigueur depuis le 14 décembre 2026",
-    updated: "Dernière mise à jour le 14 décembre 2026",
+    updated: "Dernière mise à jour le 15 décembre 2026",
     intro: ["Esther Cho Journal est une rubrique du site officiel de l’autrice Esther Cho, administrée pour son compte par Emma Kwon. Le site présente ses écrits, ses livres et ses publications publiques sur les réseaux sociaux. Cette politique explique le traitement des informations lié au site et à la connexion facultative d’un compte Instagram."],
     sections: [
       { heading: "1. Informations traitées", paragraphs: [
