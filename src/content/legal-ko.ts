@@ -7,7 +7,7 @@ export const legalKo: LegalCopy = {
     title: "개인정보처리방침",
     description: "조성연 작가 홈페이지와 Instagram 계정 연동 시 정보 처리 안내.",
     effective: "시행일 2026년 12월 14일",
-    updated: "최종 수정일 2026년 12월 14일",
+    updated: "최종 수정일 2026년 12월 15일",
     intro: ["Esther Cho Journal은 조성연 작가의 공식 홈페이지에 마련된 공간으로, Emma Kwon이 작가를 대신해 운영합니다. 홈페이지에는 작가의 공개 글과 도서, 소셜 미디어 게시물이 소개됩니다. 이 방침은 홈페이지와 선택적으로 제공되는 Instagram 계정 연동 과정에서 어떤 정보를 처리하는지 설명합니다."],
     sections: [
       { heading: "1. 처리하는 정보", paragraphs: [

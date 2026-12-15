@@ -7,7 +7,7 @@ export const legalZhTw: LegalCopy = {
     title: "隱私權政策",
     description: "Esther Cho 官方網站與 Instagram 帳號連結功能的資料處理說明。",
     effective: "生效日期：2026年12月14日",
-    updated: "最後更新：2026年12月14日",
+    updated: "最後更新：2026年12月15日",
     intro: ["Esther Cho Journal 是作家 Esther Cho 官方網站的一個專區，由 Emma Kwon 代表作家管理。網站介紹作家公開發表的文章、書籍與社群媒體貼文。本政策說明網站及可選擇使用的 Instagram 帳號連結功能如何處理相關資訊。"],
     sections: [
       { heading: "1. 我們處理的資訊", paragraphs: [

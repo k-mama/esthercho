@@ -7,7 +7,7 @@ export const legalJa: LegalCopy = {
     title: "プライバシーポリシー",
     description: "Esther Cho公式サイトおよびInstagram連携における情報の取り扱いについて。",
     effective: "施行日：2026年12月14日",
-    updated: "最終更新日：2026年12月14日",
+    updated: "最終更新日：2026年12月15日",
     intro: ["Esther Cho Journalは、作家Esther Choの公式サイト内に設けられたページで、Emma Kwonが作家に代わって運営しています。サイトでは、作家の公開文章、書籍、SNS投稿を紹介しています。本ポリシーでは、サイトおよび任意のInstagramアカウント連携に伴う情報の取り扱いについて説明します。"],
     sections: [
       { heading: "1. 取り扱う情報", paragraphs: [
