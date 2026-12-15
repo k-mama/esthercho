@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { supportedLocales, localizedHref, htmlLanguage } from "@/config/languages";
 export const dynamic = "force-static";
 const siteUrl = "https://esthercho.pages.dev";
-const translatedPaths = ["", "/about", "/archive", "/books", "/journal", "/notes", "/stories", "/studio"];
+const translatedPaths = ["", "/about", "/archive", "/books", "/journal", "/notes", "/stories", "/studio", "/privacy", "/terms", "/data-deletion"];
 const storyPaths = ["/stories/my-father-dreamed-of-a-tiger", "/stories/the-youngest-daughter-in-every-house"];
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [...translatedPaths, ...storyPaths];
